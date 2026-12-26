@@ -830,6 +830,46 @@
       overflow: hidden; text-overflow: ellipsis;
     }
 
+    /* v11 Clean Enhancements: Sparklines, Wellness, Appointments, Update Banner */
+    .vital-card.clickable { cursor: pointer; transition: border-color 0.16s var(--ease), transform 0.16s var(--ease); }
+    .vital-card.clickable:hover { border-color: var(--brand-border); transform: translateY(-1px); }
+    .sparkline { width: 100%; height: 28px; display: block; margin-top: 4px; overflow: visible; }
+    .hydration-bar { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin: 10px 0 12px; }
+    .hydration-bar > span { height: 7px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); transition: background 0.2s var(--ease); }
+    .hydration-bar > span.on { background: var(--brand); border-color: var(--brand); }
+    .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .mood-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 38px; padding: 0 10px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink-2);
+      font-size: 12px; font-weight: 600;
+      transition: all 0.15s var(--ease);
+    }
+    .mood-btn:hover { border-color: var(--brand-border); background: var(--surface-2); }
+    .mood-btn.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+    .appt-row {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 12px 14px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .appt-row.done { opacity: 0.62; }
+    .sync-status-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 0; border: 0; background: transparent;
+      font-size: 11px; font-weight: 600; color: var(--brand);
+    }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); display: inline-block; }
+    .update-banner {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(82px + env(safe-area-inset-bottom)); z-index: 145;
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px 8px 16px; border-radius: 999px;
+      background: var(--brand); color: var(--brand-fg);
+      font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-lg);
+    }
+    @media (min-width: 960px) { .update-banner { bottom: 24px; } }
+
     /* Mobile header hygiene (< 640px): zero overlap with brand text */
     @media (max-width: 639px) {
       .topbar { padding: 10px 14px; }
@@ -972,6 +1012,11 @@
           <span id="sideAlertsLbl">Alerts</span>
           <span class="side-badge danger" id="sideAlertsCount">0</span>
         </button>
+        <button type="button" class="side-btn" id="sideSyncBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span id="sideSyncLbl">Sync &amp; Backup</span>
+          <span class="side-badge" id="sideSyncVer">v11</span>
+        </button>
         <button type="button" class="side-btn" id="sideTourBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <span id="sideTourLbl">Interactive Tour</span>
@@ -999,7 +1044,10 @@
               </div>
               <div>
                 <div class="brand-title" style="font-size:15px;">Health App</div>
-                <div class="brand-sub" id="mobileSyncLbl">Family Care</div>
+                <button type="button" class="sync-status-btn" id="mobileSyncBtn" aria-label="Open Sync Center">
+                  <span class="sync-dot"></span>
+                  <span id="mobileSyncLbl">Sync v11</span>
+                </button>
               </div>
             </div>
             <div class="desktop-page-head">
@@ -1069,6 +1117,12 @@
     <div id="tourClickShield" style="position:fixed;inset:0;z-index:119;"></div>
     <div id="tourSpotlight" class="tour-spotlight"></div>
     <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-label="Interactive App Tour"></div>
+  </div>
+
+  <!-- UPDATE BANNER -->
+  <div id="updateBanner" class="update-banner hidden">
+    <span>New Health App update ready</span>
+    <button type="button" id="applyUpdateBtn" class="btn btn-sm" style="min-height:30px;padding:0 10px;background:rgba(255,255,255,0.2);color:inherit;">Update Now</button>
   </div>
 
   <!-- TOAST -->
@@ -1236,11 +1290,21 @@
             { id: 'sum_me_checkup', member_id: 'mem_me', title: 'Annual Preventive Wellness Check', category: 'Visit', date: '2026-09-14', provider: 'HAMS Hospital, Dhumbarahi', notes: 'Vitals optimal (BP 118/76). Started daily Vitamin D3 2000 IU.', files: [] }
           ],
           vitals: [
-            { id: 'vit_1', member_id: 'mem_me', label: 'Blood Pressure', value: '118/76', unit: 'mmHg', status: 'Optimal', tone: 'good' },
-            { id: 'vit_2', member_id: 'mem_sami', label: 'Oxygen SpO₂', value: '99', unit: '%', status: 'Optimal', tone: 'good' },
-            { id: 'vit_3', member_id: 'mem_mom', label: 'Blood Pressure', value: '126/80', unit: 'mmHg', status: 'Controlled', tone: 'good' },
-            { id: 'vit_4', member_id: 'mem_dad', label: 'Fasting Glucose', value: '106', unit: 'mg/dL', status: 'Monitor', tone: 'warn' }
+            { id: 'vit_1', member_id: 'mem_me', label: 'Blood Pressure', value: '118/76', unit: 'mmHg', status: 'Optimal', tone: 'good', history: [122, 121, 119, 120, 118] },
+            { id: 'vit_2', member_id: 'mem_sami', label: 'Oxygen SpO₂', value: '99', unit: '%', status: 'Optimal', tone: 'good', history: [98, 99, 98, 99, 99] },
+            { id: 'vit_3', member_id: 'mem_mom', label: 'Blood Pressure', value: '126/80', unit: 'mmHg', status: 'Controlled', tone: 'good', history: [134, 131, 129, 128, 126] },
+            { id: 'vit_4', member_id: 'mem_dad', label: 'Fasting Glucose', value: '106', unit: 'mg/dL', status: 'Monitor', tone: 'warn', history: [114, 111, 109, 108, 106] }
           ],
+          appointments: [
+            { id: 'apt_1', member_id: 'mem_dad', title: 'Cardiology & Lipid 6-Month Follow-Up', doctor: 'HAMS Hospital Cardiology', date: '2027-01-12', time: '10:30 AM', notes: 'Bring fasting lipid & glucose panel', done: false },
+            { id: 'apt_2', member_id: 'mem_mom', title: 'Morning BP & HbA1c Review', doctor: 'HAMS Hospital, Dhumbarahi', date: '2027-01-19', time: '09:00 AM', notes: 'Share 7-day home BP log', done: false }
+          ],
+          wellness: {
+            waterByKey: { [`mem_me_${today}`]: 5, [`mem_sami_${today}`]: 6, [`mem_mom_${today}`]: 4, [`mem_dad_${today}`]: 5 },
+            checkins: [
+              { id: 'chk_1', member_id: 'mem_me', mood: 'Feeling Great', date: today, at: '08:15' }
+            ]
+          },
           drafts: [
             { id: 'drf_1', kind: 'summary', member_id: 'mem_dad', title: 'Follow-up Lipid Panel Notes', payload: { member_id: 'mem_dad', title: 'Follow-up Lipid Panel Notes', category: 'Lab', date: today, provider: 'HAMS Hospital Lab', notes: 'Waiting for lab PDF upload before publishing.' }, updated_at: new Date().toISOString() }
           ],
@@ -1263,6 +1327,7 @@
         };
       }
 
+      const APP_VERSION = 'v11';
       const state = {
         tab: 'dashboard',
         memberId: 'all',
@@ -1273,6 +1338,8 @@
         theme: 'light',
         lang: 'en',
         backendOnline: false,
+        lastSyncedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        swReg: null,
         session: null,
         tourSeen: false,
         tourStep: -1,
@@ -1525,9 +1592,11 @@
         document.getElementById('sideLangBtn').textContent = state.lang === 'en' ? 'नेपाली' : 'English';
         document.getElementById('sideThemeBtn').textContent = state.theme === 'dark' ? (state.lang === 'ne' ? 'लाइट मोड' : 'Light Mode') : (state.lang === 'ne' ? 'डार्क मोड' : 'Dark Mode');
 
-        const syncTxt = state.backendOnline ? (state.lang === 'ne' ? 'लाइभ सिङ्क' : 'Live Synced') : (state.lang === 'ne' ? 'अफलाइन सुरक्षित' : 'Local Safe');
-        document.getElementById('syncBadgeSide').textContent = `Family Care · ${syncTxt}`;
-        document.getElementById('mobileSyncLbl').textContent = syncTxt;
+        const syncTxt = state.backendOnline ? (state.lang === 'ne' ? 'लाइभ सिङ्क' : 'Live Synced') : (state.lang === 'ne' ? 'सिङ्क तयार' : 'Sync Ready');
+        document.getElementById('syncBadgeSide').textContent = `${syncTxt} · ${APP_VERSION}`;
+        document.getElementById('mobileSyncLbl').textContent = `${syncTxt} · ${APP_VERSION}`;
+        const sv = document.getElementById('sideSyncVer');
+        if (sv) sv.textContent = APP_VERSION;
 
         // Nav labels
         ['dashboard','meds','emergency','records','family'].forEach((k) => {
@@ -1759,13 +1828,20 @@
                 ${vitals.map((v) => {
                   const m = memberById(v.member_id);
                   const cls = v.tone === 'warn' ? 'pill-warn' : v.tone === 'danger' ? 'pill-danger' : 'pill-success';
+                  const stroke = v.tone === 'warn' ? 'var(--warn)' : v.tone === 'danger' ? 'var(--danger)' : 'var(--brand)';
+                  const pts = (Array.isArray(v.history) && v.history.length >= 2) ? v.history : [98, 99, 98, 99];
+                  const minV = Math.min(...pts); const maxV = Math.max(...pts); const span = (maxV - minV) || 1;
+                  const poly = pts.map((val, idx) => `${((idx / (pts.length - 1)) * 100).toFixed(1)},${(24 - ((val - minV) / span) * 18).toFixed(1)}`).join(' ');
                   return `
-                    <div class="vital-card">
+                    <div class="vital-card clickable" data-quick-vital="${esc(v.label)}|${esc(v.unit)}|${esc(v.member_id)}" title="Tap to log new reading">
                       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
                         <span style="font-size:11.5px;font-weight:600;color:var(--muted);">${esc(v.label)}</span>
                         <span class="pill ${cls}" style="font-size:10.5px;">${esc(v.status)}</span>
                       </div>
                       <div class="vital-val num">${esc(v.value)} <span class="vital-unit">${esc(v.unit)}</span></div>
+                      <svg class="sparkline" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+                        <polyline fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
+                      </svg>
                       <div style="font-size:11.5px;color:var(--muted);">${esc(m ? m.name : '')}</div>
                     </div>
                   `;
@@ -1799,6 +1875,80 @@
                 <button type="button" class="btn btn-danger" data-dial="HAMS Hospital 24/7 ER|${HAMS.er}|Dhumbarahi, Kathmandu">Call HAMS ER</button>
                 <button type="button" class="btn btn-secondary" data-jump="emergency">Open SOS Hub</button>
               </div>
+            </section>
+          </div>
+
+          <!-- ROW 4: UPCOMING DOCTOR VISITS + DAILY HYDRATION & WELLNESS CHECK-IN -->
+          <div class="two-col">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">${state.lang === 'ne' ? 'आगामी डाक्टर भेटघाट' : 'Upcoming Doctor Visits'}</h3>
+                  <div class="card-sub">Follow-up reminders &amp; lab prep checklists</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" data-open="appt-form">+ Add Visit</button>
+              </div>
+              <div class="list-stack">
+                ${(() => {
+                  const appts = (state.data.appointments || []).filter((a) => state.memberId === 'all' || a.member_id === state.memberId);
+                  if (!appts.length) return '<div style="text-align:center;padding:20px;color:var(--muted);">No upcoming appointments scheduled.</div>';
+                  return appts.slice(0, 3).map((a) => {
+                    const m = memberById(a.member_id);
+                    return `
+                      <div class="appt-row ${a.done ? 'done' : ''}">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                          <div>
+                            <div style="font-weight:700;font-size:13.5px;${a.done ? 'text-decoration:line-through;' : ''}">${esc(a.title)}</div>
+                            <div style="font-size:12px;color:var(--muted);">${esc(m ? m.name : '')} · ${esc(a.doctor)} · <span class="num">${esc(a.date)} ${esc(a.time || '')}</span></div>
+                          </div>
+                          <span class="pill ${a.done ? 'pill-success' : 'pill-info'}">${a.done ? 'Done' : 'Upcoming'}</span>
+                        </div>
+                        ${a.notes ? `<div style="font-size:12px;color:var(--ink-2);">Prep: ${esc(a.notes)}</div>` : ''}
+                        <div class="btn-row-2">
+                          <button type="button" class="btn btn-sm btn-secondary" data-toggle-appt="${esc(a.id)}">${a.done ? 'Reopen' : 'Mark Done'}</button>
+                          <button type="button" class="btn btn-sm btn-ghost" data-del-appt="${esc(a.id)}">Remove</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('');
+                })()}
+              </div>
+            </section>
+
+            <section class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              ${(() => {
+                const focusId = state.memberId === 'all' ? (state.data.members[0]?.id || 'mem_me') : state.memberId;
+                const focusMem = memberById(focusId);
+                const wKey = `${focusId}_${todayIso()}`;
+                const glasses = (state.data.wellness && state.data.wellness.waterByKey && state.data.wellness.waterByKey[wKey]) || 0;
+                const lastChk = ((state.data.wellness && state.data.wellness.checkins) || []).find((c) => c.member_id === focusId && c.date === todayIso());
+                const moods = ['Feeling Great', 'BP Checked', 'Mild Fatigue', 'Headache'];
+                return `
+                  <div>
+                    <div class="card-head" style="margin-bottom:8px;">
+                      <div>
+                        <h3 class="card-title">${state.lang === 'ne' ? 'दैनिक पानी र स्वास्थ्य जाँच' : 'Daily Hydration & Check-In'}</h3>
+                        <div class="card-sub">${esc(focusMem ? focusMem.name : 'Family')} · Goal 8 glasses today</div>
+                      </div>
+                      <span class="pill pill-brand num">${glasses} / 8</span>
+                    </div>
+                    <div style="padding:12px 14px;border-radius:12px;background:var(--surface-2);margin-bottom:12px;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                        <span style="font-size:12.5px;font-weight:700;">Water Intake</span>
+                        <div style="display:flex;gap:6px;">
+                          <button type="button" class="btn btn-sm btn-secondary" style="min-height:32px;padding:0 12px;" data-water="${esc(focusId)}|-1">−</button>
+                          <button type="button" class="btn btn-sm btn-primary" style="min-height:32px;padding:0 12px;" data-water="${esc(focusId)}|1">+1 Glass</button>
+                        </div>
+                      </div>
+                      <div class="hydration-bar">${Array.from({ length: 8 }, (_, idx) => `<span class="${idx < glasses ? 'on' : ''}"></span>`).join('')}</div>
+                      <div style="font-size:11.5px;color:var(--muted);">${lastChk ? `Last check-in: <strong>${esc(lastChk.mood)}</strong> at ${esc(lastChk.at)}` : 'Tap a quick check-in below to log how you feel today'}</div>
+                    </div>
+                    <div class="mood-grid">
+                      ${moods.map((md) => `<button type="button" class="mood-btn ${lastChk && lastChk.mood === md ? 'active' : ''}" data-mood="${esc(focusId)}|${esc(md)}">${esc(md)}</button>`).join('')}
+                    </div>
+                  </div>
+                `;
+              })()}
             </section>
           </div>
         `;
@@ -2126,9 +2276,12 @@
               </div>
               <div class="btn-row-2" style="margin-bottom:10px;">
                 <button type="button" class="btn btn-sm btn-primary" id="famTourBtn">Replay Spotlight Tour</button>
-                <button type="button" class="btn btn-sm btn-secondary" id="famDraftsBtn">Saved Drafts (${state.data.drafts.length})</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="famSyncBtn">Sync &amp; Updates (${APP_VERSION})</button>
               </div>
-              <button type="button" class="btn btn-sm btn-ghost" style="width:100%;" id="exportJsonBtn">Export Backup JSON</button>
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-sm btn-secondary" id="famDraftsBtn">Saved Drafts (${state.data.drafts.length})</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="exportJsonBtn">Export Backup JSON</button>
+              </div>
             </section>
           </div>
         `;
@@ -2311,8 +2464,15 @@
         };
       }
 
-      function openVitalForm() {
-        const defaultMem = state.memberId !== 'all' ? state.memberId : state.data.members[0]?.id || 'mem_me';
+      function openVitalForm(presetLabel = '', presetUnit = '', presetMemId = '') {
+        const defaultMem = presetMemId || (state.memberId !== 'all' ? state.memberId : state.data.members[0]?.id || 'mem_me');
+        const presetVal = presetLabel ? `${presetLabel}|${presetUnit}` : '';
+        const options = [
+          ['Blood Pressure|mmHg', 'Blood Pressure (mmHg)'],
+          ['Fasting Glucose|mg/dL', 'Fasting Glucose (mg/dL)'],
+          ['Oxygen SpO₂|%', 'Oxygen SpO₂ (%)'],
+          ['Heart Rate|bpm', 'Heart Rate (bpm)']
+        ];
         showModal('Log Health Vital', `
           <form id="vitForm" novalidate>
             <div class="btn-row-2">
@@ -2323,10 +2483,7 @@
               <div class="field">
                 <label for="fVitType">Vital Metric</label>
                 <select id="fVitType" class="select">
-                  <option value="Blood Pressure|mmHg">Blood Pressure (mmHg)</option>
-                  <option value="Fasting Glucose|mg/dL">Fasting Glucose (mg/dL)</option>
-                  <option value="Oxygen SpO₂|%">Oxygen SpO₂ (%)</option>
-                  <option value="Heart Rate|bpm">Heart Rate (bpm)</option>
+                  ${options.map(([v, txt]) => `<option value="${v}" ${v === presetVal ? 'selected' : ''}>${txt}</option>`).join('')}
                 </select>
               </div>
             </div>
@@ -2339,16 +2496,171 @@
           e.preventDefault();
           const [label, unit] = document.getElementById('fVitType').value.split('|');
           const val = document.getElementById('fVitVal').value.trim();
+          const memId = document.getElementById('fVitMem').value;
           const err = document.getElementById('fVitErr');
           if (!val || (label === 'Blood Pressure' && !/^\d{2,3}\/\d{2,3}$/.test(val)) || (label !== 'Blood Pressure' && isNaN(Number(val)))) {
             err.textContent = label === 'Blood Pressure' ? 'Enter BP as systolic/diastolic (e.g., 120/78).' : 'Enter a valid numeric reading.';
             err.classList.remove('hidden'); return;
           }
-          const payload = { member_id: document.getElementById('fVitMem').value, label, value: val, unit, status: 'Normal', tone: 'good' };
-          let created = Object.assign({ id: uid('vit') }, payload);
+          const numericPoint = label === 'Blood Pressure' ? parseInt(val.split('/')[0], 10) : Number(val);
+          const existing = state.data.vitals.find((v) => v.member_id === memId && v.label === label);
+          const nextHist = existing && Array.isArray(existing.history)
+            ? [...existing.history.slice(-6), numericPoint]
+            : [numericPoint - 2, numericPoint - 1, numericPoint];
+          const payload = { member_id: memId, label, value: val, unit, status: 'Normal', tone: 'good', history: nextHist };
+          let created = Object.assign({ id: existing ? existing.id : uid('vit') }, payload);
           if (state.backendOnline) { try { created = await api('/api/vitals', { method: 'POST', body: JSON.stringify(payload) }); } catch (_) {} }
-          state.data.vitals.unshift(created);
-          saveLocal(); closeModal(); renderAll(); toast(`${label} logged (${val} ${unit})`);
+          if (existing) Object.assign(existing, created, { history: nextHist });
+          else state.data.vitals.unshift(Object.assign(created, { history: nextHist }));
+          saveLocal(); closeModal(); renderAll(); toast(`${label} updated (${val} ${unit})`);
+        };
+      }
+
+      function openAppointmentForm() {
+        const defaultMem = state.memberId !== 'all' ? state.memberId : state.data.members[0]?.id || 'mem_me';
+        showModal('Schedule Doctor Visit', `
+          <form id="apptForm" novalidate>
+            <div class="btn-row-2">
+              <div class="field">
+                <label for="fApptMem">Family Member</label>
+                <select id="fApptMem" class="select">${state.data.members.map((m) => `<option value="${esc(m.id)}" ${m.id === defaultMem ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
+              </div>
+              <div class="field"><label for="fApptDate">Date *</label><input id="fApptDate" class="input" type="date" value="${todayIso()}" /></div>
+            </div>
+            <div class="field"><label for="fApptTitle">Visit Title *</label><input id="fApptTitle" class="input" placeholder="e.g., Cardiology Follow-Up" /></div>
+            <div class="btn-row-2">
+              <div class="field"><label for="fApptDoc">Hospital / Doctor</label><input id="fApptDoc" class="input" value="HAMS Hospital, Dhumbarahi" /></div>
+              <div class="field"><label for="fApptTime">Time</label><input id="fApptTime" class="input" value="10:00 AM" /></div>
+            </div>
+            <div class="field"><label for="fApptNotes">Prep Checklist</label><input id="fApptNotes" class="input" placeholder="e.g., Fasting blood sample, bring old reports" /></div>
+            <div id="fApptErr" class="field-err hidden" style="margin-bottom:10px;"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Save Appointment</button>
+          </form>
+        `);
+        document.getElementById('apptForm').onsubmit = (e) => {
+          e.preventDefault();
+          const title = document.getElementById('fApptTitle').value.trim();
+          const err = document.getElementById('fApptErr');
+          if (title.length < 2) { err.textContent = 'Enter a visit title.'; err.classList.remove('hidden'); return; }
+          if (!Array.isArray(state.data.appointments)) state.data.appointments = [];
+          state.data.appointments.unshift({
+            id: uid('apt'),
+            member_id: document.getElementById('fApptMem').value,
+            title,
+            doctor: document.getElementById('fApptDoc').value.trim() || 'HAMS Hospital',
+            date: document.getElementById('fApptDate').value || todayIso(),
+            time: document.getElementById('fApptTime').value.trim(),
+            notes: document.getElementById('fApptNotes').value.trim(),
+            done: false
+          });
+          saveLocal(); closeModal(); renderAll(); toast('Appointment scheduled');
+        };
+      }
+
+      function encodeSyncPayload(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+      function decodeSyncPayload(code) {
+        let b64 = String(code || '').trim().replace(/^.*#sync=/, '').replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+      function applyImportedSnapshot(snap) {
+        if (!snap || !Array.isArray(snap.members) || !snap.members.length) throw new Error('Invalid sync snapshot');
+        state.data = Object.assign(seedData(), snap);
+        state.lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        saveLocal();
+        renderAll();
+      }
+
+      function openSyncCenter() {
+        const modeTxt = state.backendOnline ? 'Live FastAPI + SQLite Connected' : 'Offline-First Device Vault (Zero-Cost Mode)';
+        const syncSnap = {
+          members: state.data.members,
+          prescriptions: state.data.prescriptions,
+          dose_logs: state.data.dose_logs,
+          vitals: state.data.vitals,
+          appointments: state.data.appointments || [],
+          summaries: (state.data.summaries || []).map((s) => Object.assign({}, s, { files: [] }))
+        };
+        const syncCode = encodeSyncPayload(syncSnap);
+        const baseHref = location.href.split('#')[0];
+        const shareLink = `${baseHref}#sync=${syncCode}`;
+
+        showModal(`Sync & App Updates (${APP_VERSION})`, `
+          <div style="padding:14px;border-radius:14px;background:var(--surface-2);margin-bottom:14px;display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong>Sync Status</strong>
+              <span class="pill pill-success">${state.backendOnline ? 'Live API' : 'Synced Local'}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-2);">${esc(modeTxt)}</div>
+            <div style="font-size:11.5px;color:var(--muted);">App build: <strong class="num">${APP_VERSION}</strong> · Last checked: <span class="num">${esc(state.lastSyncedAt)}</span></div>
+          </div>
+
+          <div class="btn-row-2" style="margin-bottom:14px;">
+            <button type="button" class="btn btn-sm btn-primary" id="syncNowBtn">Sync &amp; Check Update</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="copySyncLinkBtn">Copy Family Sync Link</button>
+          </div>
+
+          <div class="field">
+            <label for="pasteSyncInput">Sync From Another Family Phone (Paste Sync Link or Code)</label>
+            <textarea id="pasteSyncInput" class="textarea" style="min-height:66px;font-size:12px;" placeholder="Paste a Family Sync Link or code shared from Asim, Sami, Durga, or Tikaram..."></textarea>
+          </div>
+          <div class="btn-row-2" style="margin-bottom:12px;">
+            <button type="button" class="btn btn-sm btn-primary" id="applySyncCodeBtn">Apply Sync Code</button>
+            <label class="btn btn-sm btn-secondary" style="cursor:pointer;margin:0;">
+              Restore Backup JSON
+              <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" />
+            </label>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" style="width:100%;" id="syncExportJsonBtn">Download Full Backup JSON</button>
+        `);
+
+        document.getElementById('syncNowBtn').onclick = async () => {
+          toast('Checking for updates & syncing...');
+          await trySyncBackend();
+          state.lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          if (state.swReg) {
+            try { await state.swReg.update(); } catch (_) {}
+          }
+          saveLocal(); renderAll(); openSyncCenter();
+          toast(`Synced · Health App ${APP_VERSION} is up to date`);
+        };
+        document.getElementById('copySyncLinkBtn').onclick = () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(shareLink).catch(() => {});
+          toast('Family Sync Link copied — send via WhatsApp/SMS!');
+        };
+        document.getElementById('applySyncCodeBtn').onclick = () => {
+          const raw = document.getElementById('pasteSyncInput').value.trim();
+          if (!raw) { toast('Paste a Family Sync Link or code first'); return; }
+          try {
+            applyImportedSnapshot(decodeSyncPayload(raw));
+            closeModal();
+            toast('Family data synced from link ✓');
+          } catch (_) { toast('Invalid sync code — please check and try again'); }
+        };
+        document.getElementById('importJsonInput').onchange = async (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          try {
+            const snap = JSON.parse(await f.text());
+            applyImportedSnapshot(snap);
+            closeModal();
+            toast('Backup JSON restored cleanly ✓');
+          } catch (_) { toast('Invalid backup JSON file'); }
+        };
+        document.getElementById('syncExportJsonBtn').onclick = () => {
+          const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = `health_app_backup_${todayIso()}.json`; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          toast('Full Backup JSON downloaded');
         };
       }
 
@@ -2793,12 +3105,55 @@
             if (k === 'med-form') openMedForm();
             else if (k === 'record-form') openRecordForm();
             else if (k === 'vital-form') openVitalForm();
+            else if (k === 'appt-form') openAppointmentForm();
             else if (k === 'member-form') openMemberForm();
             else if (k === 'alerts') openAlertsModal();
             else if (k === 'caregiver-first') {
               const p = getTodaySchedule().find((s) => !s.taken);
               if (p) openCaregiverDraft(p.rx.id, p.slot);
             }
+          };
+        });
+        document.querySelectorAll('[data-quick-vital]').forEach((card) => {
+          card.onclick = () => {
+            const [lbl, unit, memId] = card.dataset.quickVital.split('|');
+            openVitalForm(lbl, unit, memId);
+          };
+        });
+        document.querySelectorAll('[data-toggle-appt]').forEach((b) => {
+          b.onclick = () => {
+            const a = (state.data.appointments || []).find((x) => x.id === b.dataset.toggleAppt);
+            if (!a) return;
+            a.done = !a.done;
+            saveLocal(); renderAll(); toast(a.done ? 'Visit marked completed ✓' : 'Visit reopened');
+          };
+        });
+        document.querySelectorAll('[data-del-appt]').forEach((b) => {
+          b.onclick = () => {
+            state.data.appointments = (state.data.appointments || []).filter((x) => x.id !== b.dataset.delAppt);
+            saveLocal(); renderAll(); toast('Appointment removed');
+          };
+        });
+        document.querySelectorAll('[data-water]').forEach((b) => {
+          b.onclick = () => {
+            const [memId, deltaStr] = b.dataset.water.split('|');
+            const key = `${memId}_${todayIso()}`;
+            if (!state.data.wellness) state.data.wellness = { waterByKey: {}, checkins: [] };
+            if (!state.data.wellness.waterByKey) state.data.wellness.waterByKey = {};
+            const cur = state.data.wellness.waterByKey[key] || 0;
+            const next = Math.max(0, Math.min(12, cur + parseInt(deltaStr, 10)));
+            state.data.wellness.waterByKey[key] = next;
+            saveLocal(); renderAll(); toast(`Hydration: ${next} / 8 glasses`);
+          };
+        });
+        document.querySelectorAll('[data-mood]').forEach((b) => {
+          b.onclick = () => {
+            const [memId, mood] = b.dataset.mood.split('|');
+            if (!state.data.wellness) state.data.wellness = { waterByKey: {}, checkins: [] };
+            if (!Array.isArray(state.data.wellness.checkins)) state.data.wellness.checkins = [];
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            state.data.wellness.checkins.unshift({ id: uid('chk'), member_id: memId, mood, date: todayIso(), at: nowTime });
+            saveLocal(); renderAll(); toast(`Check-in logged: ${mood}`);
           };
         });
         document.querySelectorAll('[data-toggle-dose]').forEach((b) => {
@@ -2898,6 +3253,7 @@
         const famTheme = document.getElementById('famThemeBtn'); if (famTheme) famTheme.onclick = toggleTheme;
         const famLang = document.getElementById('famLangBtn'); if (famLang) famLang.onclick = toggleLang;
         const famTour = document.getElementById('famTourBtn'); if (famTour) famTour.onclick = () => startTour(0);
+        const famSync = document.getElementById('famSyncBtn'); if (famSync) famSync.onclick = openSyncCenter;
         const famDrafts = document.getElementById('famDraftsBtn'); if (famDrafts) famDrafts.onclick = openDraftsModal;
         const expBtn = document.getElementById('exportJsonBtn'); if (expBtn) expBtn.onclick = () => {
           const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
@@ -2961,8 +3317,11 @@
         document.getElementById('sideAlertsBtn').onclick = openAlertsModal;
         document.getElementById('hdrDraftsBtn').onclick = openDraftsModal;
         document.getElementById('sideDraftsBtn').onclick = openDraftsModal;
+        document.getElementById('sideSyncBtn').onclick = openSyncCenter;
+        document.getElementById('mobileSyncBtn').onclick = openSyncCenter;
         document.getElementById('hdrTourBtn').onclick = () => startTour(0);
         document.getElementById('sideTourBtn').onclick = () => startTour(0);
+        document.getElementById('applyUpdateBtn').onclick = () => window.location.reload();
         document.getElementById('hdrPrimaryCta').onclick = () => {
           if (state.tab === 'emergency') openDialModal('Nepal National Ambulance', '102', '24/7 Emergency Dispatch');
           else if (state.tab === 'records') openRecordForm();
@@ -2982,6 +3341,18 @@
 
       async function boot() {
         loadLocal();
+        // Auto-apply shared Family Sync Link (#sync=...) if opened from WhatsApp/SMS
+        if (location.hash && location.hash.startsWith('#sync=')) {
+          try {
+            const snap = decodeSyncPayload(location.hash);
+            if (snap && Array.isArray(snap.members) && snap.members.length) {
+              state.data = Object.assign(seedData(), snap);
+              saveLocal();
+              history.replaceState(null, '', location.pathname + location.search);
+              setTimeout(() => toast('Family data synced from shared link ✓'), 400);
+            }
+          } catch (_) {}
+        }
         applyTheme();
         wireStatic();
 
@@ -2996,13 +3367,23 @@
             window.location.reload();
           });
           navigator.serviceWorker.register('sw.js').then((reg) => {
+            state.swReg = reg;
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  document.getElementById('updateBanner').classList.remove('hidden');
+                }
+              });
+            });
             reg.update().catch(() => {});
             document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
           }).catch(() => {});
         }
 
         await trySyncBackend();
-        // Default directly into Asim Upadhyay's dashboard on first visit for zero-friction preview (can Sign Out anytime from Family tab)
+        state.lastSyncedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         if (!state.session) {
           state.session = { name: 'Asim Upadhyay', phone: '+9779801000001' };
           saveLocal();
