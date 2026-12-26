@@ -1,0 +1,3017 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Health App" />
+  <meta name="theme-color" content="#0D7A72" id="metaThemeColor" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Health App — Family Care Dashboard</title>
+  <style>
+    /* =========================================================================
+       HEALTH APP — EXECUTIVE CLINICAL DESIGN SYSTEM v5
+       Light: Cool Alabaster (#F7F9FB) · Crisp Surfaces (#FFFFFF) · Teal (#0D7A72)
+       Dark:  Midnight Obsidian (#090E14) · Elevated Slate (#111821) · Teal (#2DD4BF)
+       ========================================================================= */
+    :root {
+      --bg: #F7F9FB;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --surface-hover: #EBF1F6;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #0F172A;
+      --ink-2: #334155;
+      --muted: #64748B;
+
+      --brand: #0D7A72;
+      --brand-hover: #0A625C;
+      --brand-soft: #E6F4F3;
+      --brand-border: rgba(13, 122, 114, 0.22);
+      --brand-fg: #FFFFFF;
+
+      --success: #15803D;
+      --success-soft: #ECFDF3;
+      --warn: #B45309;
+      --warn-soft: #FFFBEB;
+      --danger: #BE123C;
+      --danger-hover: #9F1239;
+      --danger-soft: #FFF1F2;
+      --info: #1D4ED8;
+      --info-soft: #EFF6FF;
+
+      --hero-bg: linear-gradient(135deg, #0B3A3D 0%, #0E5E5B 58%, #0D7A72 100%);
+      --sos-bg: linear-gradient(135deg, #5A1019 0%, #8E1B2B 58%, #BE123C 100%);
+      --glass: rgba(247, 249, 251, 0.88);
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 44px -12px rgba(15, 23, 42, 0.16), 0 4px 14px rgba(15, 23, 42, 0.06);
+
+      --radius-sm: 10px;
+      --radius: 14px;
+      --radius-lg: 18px;
+      --sidebar-w: 256px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #090E14;
+      --surface: #111821;
+      --surface-2: #18222F;
+      --surface-hover: #1E2B3B;
+      --border: rgba(241, 245, 249, 0.09);
+      --border-strong: rgba(241, 245, 249, 0.16);
+      --ink: #F1F5F9;
+      --ink-2: #CBD5E1;
+      --muted: #94A3B8;
+
+      --brand: #2DD4BF;
+      --brand-hover: #14B8A6;
+      --brand-soft: rgba(45, 212, 191, 0.12);
+      --brand-border: rgba(45, 212, 191, 0.28);
+      --brand-fg: #042F2E;
+
+      --success: #4ADE80;
+      --success-soft: rgba(74, 222, 128, 0.12);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.13);
+      --danger: #FB7185;
+      --danger-hover: #F43F5E;
+      --danger-soft: rgba(251, 113, 133, 0.14);
+      --info: #60A5FA;
+      --info-soft: rgba(96, 165, 250, 0.14);
+
+      --hero-bg: linear-gradient(135deg, #0B272B 0%, #0E4948 60%, #0F6761 100%);
+      --sos-bg: linear-gradient(135deg, #3D0A12 0%, #6D1422 58%, #9F1239 100%);
+      --glass: rgba(9, 14, 20, 0.88);
+      --dock-bg: rgba(17, 24, 33, 0.94);
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-sm: 0 6px 18px -4px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; letter-spacing: -0.02em; }
+    .num { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       AUTH GATE (CLEAN EXECUTIVE SPLIT CARD)
+       ========================================================================= */
+    .auth-shell {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: var(--bg);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--brand);
+      color: var(--brand-fg);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-family: var(--font-display); font-weight: 800; font-size: 16px; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+
+    /* =========================================================================
+       APP SHELL — RESPONSIVE SIDEBAR (DESKTOP) + BOTTOM DOCK (MOBILE)
+       ========================================================================= */
+    .app-shell {
+      display: flex;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    /* Desktop Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      padding: 20px 14px 16px;
+      z-index: 30;
+    }
+    .sidebar-brand {
+      padding: 4px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 10px 12px 6px;
+    }
+    .side-nav { display: flex; flex-direction: column; gap: 3px; }
+    .side-btn {
+      display: flex; align-items: center; gap: 11px;
+      width: 100%; padding: 10px 12px;
+      border: 0; background: transparent;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px; font-weight: 600;
+      color: var(--ink-2);
+      text-align: left;
+      transition: background 0.16s var(--ease), color 0.16s var(--ease);
+    }
+    .side-btn:hover { background: var(--surface-2); color: var(--ink); }
+    .side-btn:focus-visible, .btn:focus-visible, .btn-icon:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .side-btn.active { background: var(--brand-soft); color: var(--brand); }
+    .side-btn.sos-link { color: var(--danger); }
+    .side-btn.sos-link.active { background: var(--danger-soft); color: var(--danger); }
+    .side-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .side-badge {
+      margin-left: auto;
+      font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
+      background: var(--surface-2); color: var(--ink-2);
+    }
+    .side-badge.warn { background: var(--warn-soft); color: var(--warn); }
+    .side-badge.danger { background: var(--danger-soft); color: var(--danger); }
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .user-mini {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: var(--radius-sm);
+      background: var(--surface-2);
+    }
+
+    /* Main Workspace Column */
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 25;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .desktop-page-head { display: none; }
+    .mobile-brand { display: flex; align-items: center; gap: 9px; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Family Strip Bar (Clean, Single Row) */
+    .member-bar-wrap {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 16px 0;
+    }
+    .member-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .member-strip::-webkit-scrollbar { display: none; }
+    .m-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px 6px 7px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px; font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.16s var(--ease);
+    }
+    .m-chip.all-chip { padding-left: 13px; }
+    .m-chip:hover { border-color: var(--border-strong); background: var(--surface-2); }
+    .m-chip.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-fg);
+    }
+    .m-chip.active .mini-av { background: rgba(255,255,255,0.22) !important; color: inherit !important; }
+    html[data-theme="dark"] .m-chip.active .mini-av { background: rgba(4, 47, 46, 0.22) !important; color: #042F2E !important; }
+
+    .mini-av {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 10px; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+    }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 14px; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+    }
+    .av-0 { background: linear-gradient(135deg, #0D7A72, #0F968C); }
+    .av-1 { background: linear-gradient(135deg, #2563EB, #4F46E5); }
+    .av-2 { background: linear-gradient(135deg, #7C3AED, #9333EA); }
+    .av-3 { background: linear-gradient(135deg, #B45309, #D97706); }
+    .av-4 { background: linear-gradient(135deg, #BE123C, #E11D48); }
+
+    /* Main Content Container */
+    .content {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* =========================================================================
+       CARDS, GRIDS & BUTTON SYSTEM (STRICT ALIGNMENT & >= 44px TARGETS)
+       ========================================================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-xs);
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Executive Responsive Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px; padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13px; font-weight: 600;
+      white-space: nowrap; text-decoration: none;
+      transition: all 0.16s var(--ease);
+    }
+    .btn-sm { min-height: 38px; padding: 0 12px; font-size: 12.5px; border-radius: 9px; }
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-fg);
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-secondary {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .btn-secondary:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--ink-2);
+    }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--ink); }
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+    html[data-theme="dark"] .btn-danger { background: #E11D48; color: #FFFFFF; }
+    .btn-danger:hover { background: var(--danger-hover); }
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+    .btn-icon {
+      width: 38px; height: 38px; padding: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      display: inline-grid; place-items: center;
+      position: relative;
+      transition: all 0.15s var(--ease);
+    }
+    .btn-icon:hover { background: var(--surface-2); color: var(--ink); }
+    .icon-dot {
+      position: absolute; top: 6px; right: 6px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--danger);
+      border: 1.5px solid var(--surface);
+    }
+
+    /* Pill / Tag */
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+      background: var(--surface-2); color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .pill-brand { background: var(--brand-soft); color: var(--brand); }
+    .pill-success { background: var(--success-soft); color: var(--success); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+    .pill-info { background: var(--info-soft); color: var(--info); }
+
+    /* =========================================================================
+       DASHBOARD HERO & KPI STAT CARDS (ZERO DUPLICATION)
+       ========================================================================= */
+    .overview-banner {
+      background: var(--hero-bg);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .overview-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 190px; height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .overview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative; z-index: 1;
+    }
+    .overview-eyebrow {
+      font-size: 11.5px; font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 4px;
+    }
+    .overview-heading {
+      font-size: 22px; font-weight: 800; line-height: 1.2; color: #FFFFFF;
+    }
+    .overview-desc {
+      font-size: 13px; color: rgba(255, 255, 255, 0.84); margin-top: 4px;
+    }
+    .ring-box {
+      width: 76px; height: 76px; flex-shrink: 0;
+      position: relative; display: grid; place-items: center;
+    }
+    .ring-box svg { transform: rotate(-90deg); }
+    .ring-label {
+      position: absolute; text-align: center; line-height: 1.05;
+    }
+    .ring-pct { font-family: var(--font-display); font-size: 17px; font-weight: 800; color: #fff; }
+    .ring-cap { font-size: 9.5px; color: rgba(255,255,255,0.78); font-weight: 600; }
+    .hero-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      backdrop-filter: blur(6px);
+    }
+    .hero-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex; flex-direction: column; gap: 6px;
+      text-align: left;
+      transition: border-color 0.16s var(--ease), transform 0.16s var(--ease);
+    }
+    .kpi-card:hover { border-color: var(--brand-border); transform: translateY(-1px); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-family: var(--font-display); font-size: 21px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+    .kpi-meta { font-size: 11.5px; color: var(--muted); }
+    .kpi-bar { height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: 4px; }
+    .kpi-bar > span { display: block; height: 100%; background: var(--brand); border-radius: 99px; transition: width 0.35s var(--ease); }
+
+    /* =========================================================================
+       SCHEDULE ROWS, CAREGIVER WATCH, VITALS & 7-DAY CHART
+       ========================================================================= */
+    .list-stack { display: flex; flex-direction: column; gap: 10px; }
+    .dose-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+    }
+    .dose-row.taken { background: var(--surface-2); border-color: transparent; }
+    .dose-check {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      color: transparent;
+      transition: all 0.16s var(--ease);
+    }
+    .dose-check:hover { border-color: var(--brand); }
+    .dose-row.taken .dose-check {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-fg);
+    }
+    .dose-info { flex: 1; min-width: 0; }
+    .dose-name { font-weight: 700; font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .dose-row.taken .dose-name > span:first-child { text-decoration: line-through; color: var(--muted); }
+    .dose-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .dose-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .watch-item {
+      padding: 13px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .watch-head { display: flex; align-items: center; gap: 10px; }
+
+    .vital-card {
+      padding: 13px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .vital-val { font-family: var(--font-display); font-size: 19px; font-weight: 800; color: var(--ink); }
+    .vital-unit { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+
+    .chart-bars {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      height: 112px;
+      padding-top: 12px;
+    }
+    .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bar-track {
+      width: 100%; max-width: 28px; height: 76px;
+      border-radius: 8px; background: var(--surface-2);
+      display: flex; align-items: flex-end; overflow: hidden;
+    }
+    .bar-fill { width: 100%; border-radius: 8px; background: var(--brand); transition: height 0.4s var(--ease); }
+    .bar-col.today .bar-fill { background: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
+    .bar-day { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .bar-pct { font-size: 10.5px; font-weight: 700; color: var(--ink-2); }
+
+    /* =========================================================================
+       EMERGENCY & HAMS HOSPITAL SECTION
+       ========================================================================= */
+    .sos-banner {
+      background: var(--sos-bg);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .hams-box {
+      border: 1.5px solid var(--danger);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .step-chip {
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 11px; font-weight: 700;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .step-chip.on {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+    .blood-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .blood-btn {
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-weight: 800; font-size: 13.5px;
+      color: var(--ink);
+    }
+    .blood-btn.active {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    /* =========================================================================
+       FORMS, FILTER TABS & MODALS / DRAWERS
+       ========================================================================= */
+    .seg-tabs {
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .seg-tabs::-webkit-scrollbar { display: none; }
+    .seg-btn {
+      padding: 7px 13px; min-height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--surface);
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .textarea { min-height: 92px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+    .field-err { font-size: 12px; color: var(--danger); font-weight: 500; }
+    .allergy-alert {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+
+    /* Modal Sheet */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 0;
+    }
+    .modal-sheet {
+      width: 100%; max-width: 540px;
+      max-height: 90dvh; overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
+      box-shadow: var(--shadow-lg);
+      animation: sheetUp 0.22s var(--ease);
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+
+    /* =========================================================================
+       LIVE INTERACTIVE SPOTLIGHT TOUR (EXECUTIVE COACH-CARD)
+       ========================================================================= */
+    .tour-backdrop {
+      position: fixed; inset: 0; z-index: 120;
+      pointer-events: auto;
+      background: rgba(9, 14, 20, 0.62);
+      transition: opacity 0.2s var(--ease);
+    }
+    .tour-spotlight {
+      position: fixed; z-index: 121;
+      border-radius: 16px;
+      border: 2px solid var(--brand);
+      box-shadow: 0 0 0 9999px rgba(9, 14, 20, 0.62), 0 0 0 6px rgba(45, 212, 191, 0.22);
+      pointer-events: none;
+      transition: all 0.28s var(--ease);
+    }
+    .tour-card {
+      position: fixed; z-index: 125;
+      width: min(368px, calc(100vw - 24px));
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      transition: top 0.24s var(--ease), left 0.24s var(--ease);
+    }
+    .tour-progress {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .tour-seg {
+      height: 4px; border-radius: 99px;
+      background: var(--surface-2);
+      border: 0; padding: 0;
+      transition: background 0.2s;
+    }
+    .tour-seg.done, .tour-seg.active { background: var(--brand); }
+    .tour-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .tour-step-pill {
+      font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--brand-soft); color: var(--brand);
+    }
+    .tour-title { font-size: 16.5px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .tour-body { font-size: 13px; color: var(--ink-2); line-height: 1.5; margin: 0 0 12px; }
+    .tour-tip {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 9px 11px; border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 12px; color: var(--ink-2);
+      margin-bottom: 14px;
+    }
+
+    /* Mobile Bottom Navigation Dock */
+    .bottom-dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: var(--dock-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .dock-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      min-height: 50px; border: 0; background: transparent;
+      border-radius: 12px; color: var(--muted);
+      font-size: 11px; font-weight: 600;
+    }
+    .dock-btn svg { width: 20px; height: 20px; }
+    .dock-btn.active { background: var(--brand-soft); color: var(--brand); }
+    .dock-btn.sos-tab { color: var(--danger); }
+    .dock-btn.sos-tab.active { background: var(--danger-soft); color: var(--danger); }
+
+    /* Toast Notification */
+    .toast-wrap {
+      position: fixed;
+      left: 50%; transform: translateX(-50%);
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      z-index: 150;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--ink);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px; font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Mobile header hygiene (< 640px): zero overlap with brand text */
+    @media (max-width: 639px) {
+      .topbar { padding: 10px 14px; }
+      .topbar-actions { gap: 5px; }
+      .topbar-actions .btn-icon { width: 34px; height: 34px; border-radius: 9px; }
+      #hdrPrimaryCta, #hdrDraftsBtn { display: none; }
+      #hdrLangBtn { min-height: 34px !important; padding: 0 9px !important; font-size: 12px; }
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS (DESKTOP EXECUTIVE DASHBOARD >= 960px)
+       ========================================================================= */
+    @media (min-width: 720px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+      .modal-sheet { border-radius: 20px; padding: 24px; }
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .sidebar { display: flex; }
+      .bottom-dock { display: none; }
+      .main-col { padding-bottom: 32px; }
+      .mobile-brand { display: none; }
+      .desktop-page-head { display: block; }
+      #hdrThemeBtn, #hdrLangBtn, #hdrTourBtn { display: none; }
+      .topbar { padding: 14px 28px; }
+      .member-bar-wrap { padding: 16px 28px 0; }
+      .content { padding: 18px 28px 36px; gap: 20px; }
+      .dash-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+      .toast-wrap { bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- AUTHENTICATION GATE -->
+  <div id="authGate" class="auth-shell hidden">
+    <div class="auth-card">
+      <div class="auth-top">
+        <div class="brand-lockup">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.33-8.28A5.4 5.4 0 0 1 12 6.09a5.4 5.4 0 0 1 9.33 6.63C19 16.65 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">Health App</div>
+            <div class="brand-sub" data-i18n="brandSub">Family Care Dashboard</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-icon" id="authThemeBtn" aria-label="Toggle theme"></button>
+          <button type="button" class="btn btn-sm btn-secondary" id="authLangBtn">नेपाली</button>
+        </div>
+      </div>
+
+      <h2 style="font-size:21px;margin-bottom:4px;" id="authTitle">Welcome back</h2>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 18px;" id="authDesc">Sign in with your name and phone number to access your family's prescriptions, vitals, and emergency dashboard.</p>
+
+      <form id="authForm" novalidate>
+        <div class="field">
+          <label for="authName" id="lblAuthName">Full Name</label>
+          <input id="authName" class="input" type="text" placeholder="e.g., Asim Upadhyay" autocomplete="name" />
+          <div id="errAuthName" class="field-err hidden"></div>
+        </div>
+        <div class="field">
+          <label for="authPhone" id="lblAuthPhone">Phone Number</label>
+          <div style="display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;">
+            <select id="authCountry" class="select" aria-label="Country code"></select>
+            <input id="authPhone" class="input" type="tel" inputmode="numeric" placeholder="9801000001" autocomplete="tel-national" />
+          </div>
+          <div id="errAuthPhone" class="field-err hidden"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;" id="authSubmitBtn">Sign In to Dashboard</button>
+      </form>
+
+      <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px;">
+        <span style="flex:1;height:1px;background:var(--border);"></span>
+        <span id="authOr">or</span>
+        <span style="flex:1;height:1px;background:var(--border);"></span>
+      </div>
+
+      <div class="btn-row-2">
+        <button type="button" class="btn btn-secondary" id="quickEnterBtn">Asim Upadhyay</button>
+        <button type="button" class="btn btn-ghost" id="googleFallbackBtn">Google Sign-In</button>
+      </div>
+      <div id="googleNote" class="hidden" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--info-soft);color:var(--info);font-size:12px;">
+        Google OAuth requires HTTPS cloud configuration. Use Name &amp; Phone or quick-enter as Asim Upadhyay above.
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- DESKTOP LEFT SIDEBAR -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-lockup">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.33-8.28A5.4 5.4 0 0 1 12 6.09a5.4 5.4 0 0 1 9.33 6.63C19 16.65 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg>
+          </div>
+          <div>
+            <div class="brand-title">Health App</div>
+            <div class="brand-sub" id="syncBadgeSide">Family Care · Synced</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-section-label" id="navSecWorkspace">Care Workspace</div>
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="side-btn active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span data-nav="dashboard">Dashboard</span>
+        </button>
+        <button type="button" class="side-btn" data-tab="meds">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          <span data-nav="meds">Medications</span>
+          <span class="side-badge" id="sideMedsCount">0</span>
+        </button>
+        <button type="button" class="side-btn sos-link" data-tab="emergency">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span data-nav="emergency">Emergency &amp; HAMS</span>
+        </button>
+        <button type="button" class="side-btn" data-tab="records">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+          <span data-nav="records">Medical Records</span>
+        </button>
+        <button type="button" class="side-btn" data-tab="family">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-nav="family">Family Circle</span>
+        </button>
+      </nav>
+
+      <div class="nav-section-label" style="margin-top:10px;" id="navSecTools">Utilities</div>
+      <div class="side-nav">
+        <button type="button" class="side-btn" id="sideDraftsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span id="sideDraftsLbl">Saved Drafts</span>
+          <span class="side-badge warn" id="sideDraftsCount">0</span>
+        </button>
+        <button type="button" class="side-btn" id="sideAlertsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span id="sideAlertsLbl">Alerts</span>
+          <span class="side-badge danger" id="sideAlertsCount">0</span>
+        </button>
+        <button type="button" class="side-btn" id="sideTourBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span id="sideTourLbl">Interactive Tour</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini" id="sideUserBox"></div>
+        <div class="btn-row-2">
+          <button type="button" class="btn btn-sm btn-secondary" id="sideThemeBtn">Dark</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="sideLangBtn">नेपाली</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="main-col">
+      <!-- STICKY HEADER -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-left">
+            <div class="mobile-brand">
+              <div class="brand-mark" style="width:32px;height:32px;border-radius:9px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.33-8.28A5.4 5.4 0 0 1 12 6.09a5.4 5.4 0 0 1 9.33 6.63C19 16.65 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg>
+              </div>
+              <div>
+                <div class="brand-title" style="font-size:15px;">Health App</div>
+                <div class="brand-sub" id="mobileSyncLbl">Family Care</div>
+              </div>
+            </div>
+            <div class="desktop-page-head">
+              <h1 id="pageTitle" style="font-size:19px;">Dashboard</h1>
+              <div id="pageSub" style="font-size:12px;color:var(--muted);">Family medications, vitals, and Nepal emergency readiness</div>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button type="button" class="btn-icon" id="hdrAlertsBtn" title="Alerts" aria-label="Alerts">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span id="hdrAlertDot" class="icon-dot hidden"></span>
+            </button>
+            <button type="button" class="btn-icon" id="hdrDraftsBtn" title="Saved Drafts" aria-label="Saved Drafts">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span id="hdrDraftDot" class="icon-dot hidden" style="background:var(--warn);"></span>
+            </button>
+            <button type="button" class="btn-icon" id="hdrTourBtn" title="Interactive Tour" aria-label="Interactive Tour">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </button>
+            <button type="button" class="btn-icon" id="hdrThemeBtn" title="Toggle Theme" aria-label="Toggle Theme"></button>
+            <button type="button" class="btn btn-sm btn-secondary" id="hdrLangBtn" style="min-height:38px;padding:0 10px;">ने</button>
+            <button type="button" class="btn btn-sm btn-primary" id="hdrPrimaryCta" style="min-height:38px;">+ Add Med</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- FAMILY FILTER BAR -->
+      <div class="member-bar-wrap" id="tourTargetFamilyStrip">
+        <div class="member-strip" id="memberStrip"></div>
+      </div>
+
+      <!-- DYNAMIC TAB VIEWPORT -->
+      <main class="content" id="mainView"></main>
+    </div>
+
+    <!-- MOBILE 5-TAB BOTTOM DOCK -->
+    <nav class="bottom-dock" id="bottomDock" aria-label="Mobile Navigation">
+      <button type="button" class="dock-btn active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+        <span data-nav-m="dashboard">Home</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="meds">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+        <span data-nav-m="meds">Meds</span>
+      </button>
+      <button type="button" class="dock-btn sos-tab" data-tab="emergency">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span data-nav-m="emergency">SOS</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="records">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/></svg>
+        <span data-nav-m="records">Records</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="family">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        <span data-nav-m="family">Family</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL ROOT -->
+  <div id="modalRoot"></div>
+
+  <!-- INTERACTIVE SPOTLIGHT TOUR LAYER -->
+  <div id="tourRoot" class="hidden">
+    <div id="tourClickShield" style="position:fixed;inset:0;z-index:119;"></div>
+    <div id="tourSpotlight" class="tour-spotlight"></div>
+    <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-label="Interactive App Tour"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastWrap" class="toast-wrap hidden"><div id="toastMsg" class="toast"></div></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         CONSTANTS, COUNTRY CODES, NEPAL DIRECTORY & CLINICAL SAFETY RULES
+         ======================================================================= */
+      const STORE_KEY = 'health_app_v10_state';
+      const SESSION_KEY = 'health_app_v10_session';
+      const PREF_KEY = 'health_app_v10_prefs';
+      const DB_NAME = 'HealthAppVaultV10';
+
+      const COUNTRIES = [
+        { code: '+977', label: '🇳🇵 +977', name: 'Nepal', min: 10, max: 10, starts: ['97', '98', '96'] },
+        { code: '+91', label: '🇮🇳 +91', name: 'India', min: 10, max: 10 },
+        { code: '+1', label: '🇺🇸 +1', name: 'United States', min: 10, max: 10 },
+        { code: '+44', label: '🇬🇧 +44', name: 'United Kingdom', min: 10, max: 10 },
+        { code: '+61', label: '🇦🇺 +61', name: 'Australia', min: 9, max: 9 },
+        { code: '+971', label: '🇦🇪 +971', name: 'UAE', min: 9, max: 9 },
+        { code: '+81', label: '🇯🇵 +81', name: 'Japan', min: 10, max: 10 },
+        { code: '+65', label: '🇸🇬 +65', name: 'Singapore', min: 8, max: 8 }
+      ];
+
+      const BLOOD_COMPAT = {
+        'O-':  { receive: ['O-'], donate: ['O-','O+','A-','A+','B-','B+','AB-','AB+'], role: 'Universal Red Cell Donor' },
+        'O+':  { receive: ['O-','O+'], donate: ['O+','A+','B+','AB+'], role: 'Group O Positive' },
+        'A-':  { receive: ['O-','A-'], donate: ['A-','A+','AB-','AB+'], role: 'Group A Negative' },
+        'A+':  { receive: ['O-','O+','A-','A+'], donate: ['A+','AB+'], role: 'Group A Positive' },
+        'B-':  { receive: ['O-','B-'], donate: ['B-','B+','AB-','AB+'], role: 'Group B Negative' },
+        'B+':  { receive: ['O-','O+','B-','B+'], donate: ['B+','AB+'], role: 'Group B Positive' },
+        'AB-': { receive: ['O-','A-','B-','AB-'], donate: ['AB-','AB+'], role: 'Universal Plasma Donor' },
+        'AB+': { receive: ['O-','O+','A-','A+','B-','B+','AB-','AB+'], donate: ['AB+'], role: 'Universal Recipient' }
+      };
+
+      const HAMS = {
+        name: 'HAMS Hospital (Hospital for Advanced Medicine & Surgery)',
+        short: 'HAMS Hospital',
+        address: 'Dhumbarahi, Mandikhatar Road, Kathmandu',
+        er: '01-4377404',
+        erAlt: '01-4377704',
+        ambulance: '+977-9801904640',
+        heli: '+977-9801904643',
+        lat: 27.7285,
+        lng: 85.3444
+      };
+
+      const NEPAL_HOTLINES = [
+        { id: '102', name: 'National Ambulance (NAS)', ne: 'राष्ट्रिय एम्बुलेन्स', num: '102', tag: '24/7 GPS' },
+        { id: '100', name: 'Nepal Police', ne: 'नेपाल प्रहरी', num: '100', tag: '24/7' },
+        { id: '101', name: 'Fire Brigade (Damkal)', ne: 'दमकल सेवा', num: '101', tag: '24/7' },
+        { id: '103', name: 'Traffic Police', ne: 'ट्राफिक प्रहरी', num: '103', tag: '24/7' },
+        { id: '1115', name: 'Health Hotline (MoHP)', ne: 'स्वास्थ्य हेल्पलाइन', num: '1115', tag: 'MoHP' },
+        { id: 'rc', name: 'Red Cross Blood Bank', ne: 'रेडक्रस ब्लड बैंक', num: '+977-1-4288485', tag: 'Blood 24/7' }
+      ];
+
+      const KATHMANDU_HOSPITALS = [
+        { name: 'TU Teaching Hospital (TUTH)', area: 'Maharajgunj', phone: '+977-1-4412303', lat: 27.7356, lng: 85.3303 },
+        { name: 'Bir Hospital (Trauma & ER)', area: 'Kantipath', phone: '+977-1-4221119', lat: 27.7051, lng: 85.3136 },
+        { name: 'Patan Hospital', area: 'Lagankhel, Lalitpur', phone: '+977-1-5522295', lat: 27.6683, lng: 85.3206 },
+        { name: 'Norvic International Hospital', area: 'Thapathali', phone: '+977-1-5970032', lat: 27.6897, lng: 85.3193 },
+        { name: 'Grande International Hospital', area: 'Dhapasi, Tokha', phone: '+977-1-5159266', lat: 27.7528, lng: 85.3257 }
+      ];
+
+      const ALLERGY_CLASSES = [
+        { label: 'Penicillin / Beta-lactam', triggers: ['penicillin','beta-lactam','amoxicillin','ampicillin','augmentin'], drugs: ['penicillin','amoxicillin','ampicillin','augmentin','amoxiclav','co-amoxiclav','piperacillin','cloxacillin'] },
+        { label: 'Sulfonamide (Sulfa)', triggers: ['sulfa','sulfonamide','bactrim','cotrimoxazole'], drugs: ['sulfa','bactrim','septra','cotrimoxazole','sulfamethoxazole','sulfasalazine','dapsone'] },
+        { label: 'NSAID / Aspirin', triggers: ['nsaid','aspirin','ibuprofen','naproxen'], drugs: ['aspirin','ibuprofen','naproxen','diclofenac','ketorolac','aceclofenac','piroxicam','mefenamic'] }
+      ];
+
+      const SLOTS = [
+        { id: 'morning', en: 'Morning', ne: 'बिहान', time: '08:00' },
+        { id: 'afternoon', en: 'Afternoon', ne: 'दिउँसो', time: '13:00' },
+        { id: 'evening', en: 'Evening', ne: 'साँझ', time: '18:00' },
+        { id: 'night', en: 'Night', ne: 'राति', time: '21:00' }
+      ];
+
+      const I18N = {
+        en: {
+          brandSub: 'Family Care Dashboard',
+          dashboard: 'Dashboard', meds: 'Medications', emergency: 'Emergency & HAMS', records: 'Medical Records', family: 'Family Circle',
+          mDashboard: 'Home', mMeds: 'Meds', mEmergency: 'SOS', mRecords: 'Records', mFamily: 'Family',
+          allFamily: 'All Family',
+          addMed: '+ Add Med', uploadReport: 'Upload Report', logVital: 'Log Vital', addMember: '+ Add Member',
+          savedDrafts: 'Saved Drafts', alerts: 'Alerts', tour: 'Interactive Tour',
+          goodMorning: 'Good morning', goodAfternoon: 'Good afternoon', goodEvening: 'Good evening',
+          adherence: 'Adherence', dosesTaken: 'doses taken today', todaySchedule: "Today's Medication Schedule",
+          caregiverWatch: 'Caregiver Watch', allOnTrack: 'All doses on track',
+          vitalsTitle: 'Latest Family Vitals', trendTitle: '7-Day Adherence Trend',
+          quickEmergency: 'Nepal Emergency & HAMS Hospital',
+          remind: 'Auto-Draft', markTaken: 'Mark Taken', taken: 'Taken',
+          refillBtn: 'Refill +30d', lowSupply: 'Low supply',
+          skip: 'Skip', back: 'Back', next: 'Next', finish: 'Finish Tour',
+          tourSteps: [
+            { tab: 'dashboard', target: '#tourTargetFamilyStrip', title: 'Switch Family Profiles in One Tap', body: 'View your whole family together or focus on Asim Upadhyay, Sami, Durga Parajuli, or Tikaram Upadhyay. Every chart, schedule, and record updates instantly.', tip: 'Tip: Every family member has their own blood group, allergies, and ICE contact.' },
+            { tab: 'dashboard', target: '#tourTargetSchedule', title: 'Effortless Daily Dose Check-Off', body: 'Check off Morning, Afternoon, Evening, or Night medicines right from your dashboard. Pending doses automatically surface in Caregiver Watch with 1-tap bilingual reminders.', tip: 'Tip: Refill low medications (+30 days) with a single tap.' },
+            { tab: 'meds', target: '#tourTargetMedsList', title: 'Prescriptions + Live Allergy Guard', body: 'Manage active prescriptions, filter by time slot, or save incomplete entries as Drafts. Adding a conflicting medicine (like Amoxicillin for Penicillin allergy) triggers an instant clinical warning.', tip: 'Tip: Click "+ Add Med" anytime to test live allergy cross-reactivity.' },
+            { tab: 'emergency', target: '#tourTargetHams', title: 'HAMS Hospital, 102 GPS & Blood Matrix', body: 'Direct 24/7 HAMS Hospital ER, Road Ambulance, and Heli Rescue controls alongside live GPS dispatch tracking and a full family blood donor compatibility matrix.', tip: 'Tip: Sync GPS coordinates once to share your exact Kathmandu landmark in 1 tap.' },
+            { tab: 'family', target: '#tourTargetFamilyGrid', title: 'Family Circle & Doctor Visit Brief', body: 'Edit any family member, generate a clean 1-tap Medical ID & Doctor Visit Summary for clinic appointments, export backups, or toggle Dark Mode and नेपाली anytime.', tip: 'Tip: Replay this interactive tour anytime from the compass icon in the header.' }
+          ]
+        },
+        ne: {
+          brandSub: 'पारिवारिक स्वास्थ्य ड्यासबोर्ड',
+          dashboard: 'ड्यासबोर्ड', meds: 'औषधिहरू', emergency: 'आपतकालीन र HAMS', records: 'मेडिकल रिपोर्ट', family: 'परिवार',
+          mDashboard: 'होम', mMeds: 'औषधि', mEmergency: 'SOS', mRecords: 'रिपोर्ट', mFamily: 'परिवार',
+          allFamily: 'सम्पूर्ण परिवार',
+          addMed: '+ औषधि थप्नुहोस्', uploadReport: 'रिपोर्ट अपलोड', logVital: 'भाइटल दर्ता', addMember: '+ सदस्य थप्नुहोस्',
+          savedDrafts: 'सुरक्षित ड्राफ्ट', alerts: 'सूचनाहरू', tour: 'निर्देशित गाइड',
+          goodMorning: 'शुभ प्रभात', goodAfternoon: 'शुभ दिउँसो', goodEvening: 'शुभ साँझ',
+          adherence: 'नियमितता', dosesTaken: 'खुराक आज लिइयो', todaySchedule: 'आजको औषधि तालिका',
+          caregiverWatch: 'हेरचाह निगरानी', allOnTrack: 'सबै औषधि समयमै छ',
+          vitalsTitle: 'पारिवारिक स्वास्थ्य सूचक', trendTitle: '७-दिने नियमितता चार्ट',
+          quickEmergency: 'नेपाल आपतकालीन र HAMS अस्पताल',
+          remind: 'अटो-ड्राफ्ट', markTaken: 'लिइयो', taken: 'लिइयो',
+          refillBtn: 'रिफिल +३० दिन', lowSupply: 'स्टक कम',
+          skip: 'छोड्नुहोस्', back: 'पछाडि', next: 'अर्को', finish: 'सुरु गर्नुहोस्',
+          tourSteps: [
+            { tab: 'dashboard', target: '#tourTargetFamilyStrip', title: 'एक ट्यापमा परिवार सदस्य छान्नुहोस्', body: 'सम्पूर्ण परिवार वा Asim Upadhyay, Sami, Durga Parajuli, र Tikaram Upadhyay को व्यक्तिगत औषधि, भाइटल र रिपोर्ट तुरुन्तै हेर्नुहोस्।', tip: 'सुझाव: प्रत्येक सदस्यको रक्त समूह, एलर्जी र आपतकालीन सम्पर्क सुरक्षित छ।' },
+            { tab: 'dashboard', target: '#tourTargetSchedule', title: 'सहज दैनिक औषधि ट्र्याकिङ', body: 'ड्यासबोर्डबाटै बिहान, दिउँसो, साँझ र रातिको औषधि चिन्ह लगाउनुहोस्। छुटेका औषधि हेरचाह निगरानीमा देखिन्छन् र एक ट्यापमा नेपाली/अंग्रेजी सन्देश तयार हुन्छ।', tip: 'सुझाव: कम स्टक भएको औषधि एक ट्यापमै +३० दिन रिफिल गर्नुहोस्।' },
+            { tab: 'meds', target: '#tourTargetMedsList', title: 'औषधि तालिका र एलर्जी सुरक्षा जाँच', body: 'सबै सक्रिय औषधि व्यवस्थापन गर्नुहोस् वा अधुरो विवरण ड्राफ्टमा सुरक्षित राख्नुहोस्। एलर्जीसँग मिल्ने औषधि (जस्तै Amoxicillin) राख्दा तुरुन्त चेतावनी आउँछ।', tip: 'सुझाव: माथिको "+ औषधि थप्नुहोस्" बाट प्रत्यक्ष एलर्जी जाँच हेर्नुहोस्।' },
+            { tab: 'emergency', target: '#tourTargetHams', title: 'HAMS अस्पताल, १०२ एम्बुलेन्स र रक्त समूह', body: 'HAMS अस्पतालको २४/७ इमर्जेन्सी, एम्बुलेन्स, हेलिकप्टर उद्धार, लाइभ GPS सिङ्क र पारिवारिक रक्त समूह मिलान एकै ठाउँमा।', tip: 'सुझाव: एक ट्यापमा लोकेसन सिङ्क गरी काठमाडौंको ठेगाना पठाउनुहोस्।' },
+            { tab: 'family', target: '#tourTargetFamilyGrid', title: 'परिवार र डाक्टर सारांश कार्ड', body: 'सदस्यको नाम/विवरण सम्पादन गर्नुहोस्, अस्पताल जाँदा एक ट्यापमै डाक्टर सारांश देखाउनुहोस्, र जुनसुकै बेला डार्क मोड वा EN/नेपाली बदल्नुहोस्।', tip: 'सुझाव: माथिको कम्पास आइकनबाट यो गाइड फेरि हेर्न सकिन्छ।' }
+          ]
+        }
+      };
+
+      /* =======================================================================
+         STATE & SEED DATA (REAL FAMILY MEMBERS: ASIM, SAMI, DURGA, TIKARAM)
+         ======================================================================= */
+      const todayIso = () => new Date().toISOString().slice(0, 10);
+      const uid = (p) => `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+      const initials = (name) => {
+        const parts = String(name || '?').trim().split(/\s+/);
+        return (parts.length === 1 ? parts[0].slice(0, 2) : (parts[0][0] || '') + (parts[parts.length - 1][0] || '')).toUpperCase();
+      };
+
+      function seedData() {
+        const today = todayIso();
+        return {
+          members: [
+            { id: 'mem_me', name: 'Asim Upadhyay', relation: 'Self', blood_group: 'O+', allergies: ['Penicillin'], notes: 'Annual preventive checkup · Kathmandu', phone: '+977-9801000001', emergency_contact_name: 'Sami', emergency_contact_phone: '+977-9801000002', color_idx: 0 },
+            { id: 'mem_sami', name: 'Sami', relation: 'Spouse', blood_group: 'A+', allergies: [], notes: 'Daily iron & wellness tracking', phone: '+977-9801000002', emergency_contact_name: 'Asim Upadhyay', emergency_contact_phone: '+977-9801000001', color_idx: 1 },
+            { id: 'mem_mom', name: 'Durga Parajuli', relation: 'Mother', blood_group: 'B+', allergies: ['Sulfa drugs'], notes: 'Monitors morning blood pressure daily', phone: '+977-9801000003', emergency_contact_name: 'Asim Upadhyay', emergency_contact_phone: '+977-9801000001', color_idx: 2 },
+            { id: 'mem_dad', name: 'Tikaram Upadhyay', relation: 'Father', blood_group: 'A+', allergies: [], notes: 'Diabetes & cardiology follow-up every 6 months', phone: '+977-9801000004', emergency_contact_name: 'Asim Upadhyay', emergency_contact_phone: '+977-9801000001', color_idx: 3 }
+          ],
+          prescriptions: [
+            { id: 'rx_vitd3', member_id: 'mem_me', name: 'Vitamin D3', dosage: '2000 IU', slots: ['morning'], meal_rule: 'After breakfast', doctor: 'HAMS Hospital, Dhumbarahi', notes: 'Daily bone & immunity support', active: true, supply_days: 26, refill_threshold: 7 },
+            { id: 'rx_sami_iron', member_id: 'mem_sami', name: 'Iron + Folate', dosage: '60 mg', slots: ['morning'], meal_rule: 'After breakfast', doctor: 'HAMS Hospital, Dhumbarahi', notes: 'Take with vitamin C', active: true, supply_days: 28, refill_threshold: 7 },
+            { id: 'rx_mom_bp', member_id: 'mem_mom', name: 'Amlodipine', dosage: '5 mg', slots: ['morning'], meal_rule: 'With water', doctor: 'HAMS Hospital Cardiology', notes: 'Monitor BP before dose', active: true, supply_days: 4, refill_threshold: 7 },
+            { id: 'rx_dad_metformin', member_id: 'mem_dad', name: 'Metformin', dosage: '500 mg', slots: ['morning', 'evening'], meal_rule: 'After meals', doctor: 'HAMS Internal Medicine', notes: 'Check fasting glucose weekly', active: true, supply_days: 18, refill_threshold: 7 },
+            { id: 'rx_dad_statin', member_id: 'mem_dad', name: 'Atorvastatin', dosage: '20 mg', slots: ['night'], meal_rule: 'Before bed', doctor: 'HAMS Hospital Cardiology', notes: 'Nightly lipid management', active: true, supply_days: 30, refill_threshold: 7 }
+          ],
+          dose_logs: [
+            { date: today, prescription_id: 'rx_vitd3', slot: 'morning', taken_at: new Date().toISOString() },
+            { date: today, prescription_id: 'rx_sami_iron', slot: 'morning', taken_at: new Date().toISOString() }
+          ],
+          summaries: [
+            { id: 'sum_mom_panel', member_id: 'mem_mom', title: 'Comprehensive Metabolic & BP Panel', category: 'Lab', date: '2026-11-18', provider: 'HAMS Clinical Diagnostics', notes: 'BP stabilized at 126/80 mmHg. Kidney & electrolyte panel normal. Continue Amlodipine 5 mg.', files: [{ id: 'f_1', name: 'durga_parajuli_metabolic_panel.pdf', size_bytes: 214000 }] },
+            { id: 'sum_dad_cardio', member_id: 'mem_dad', title: 'Cardiology & HbA1c 6-Month Review', category: 'Visit', date: '2026-10-29', provider: 'HAMS Hospital Cardiology', notes: 'HbA1c improved to 6.3%. LDL 88 mg/dL. Normal sinus rhythm ECG. Maintain Metformin & Atorvastatin.', files: [{ id: 'f_2', name: 'tikaram_upadhyay_cardio_review.pdf', size_bytes: 342000 }] },
+            { id: 'sum_me_checkup', member_id: 'mem_me', title: 'Annual Preventive Wellness Check', category: 'Visit', date: '2026-09-14', provider: 'HAMS Hospital, Dhumbarahi', notes: 'Vitals optimal (BP 118/76). Started daily Vitamin D3 2000 IU.', files: [] }
+          ],
+          vitals: [
+            { id: 'vit_1', member_id: 'mem_me', label: 'Blood Pressure', value: '118/76', unit: 'mmHg', status: 'Optimal', tone: 'good' },
+            { id: 'vit_2', member_id: 'mem_sami', label: 'Oxygen SpO₂', value: '99', unit: '%', status: 'Optimal', tone: 'good' },
+            { id: 'vit_3', member_id: 'mem_mom', label: 'Blood Pressure', value: '126/80', unit: 'mmHg', status: 'Controlled', tone: 'good' },
+            { id: 'vit_4', member_id: 'mem_dad', label: 'Fasting Glucose', value: '106', unit: 'mg/dL', status: 'Monitor', tone: 'warn' }
+          ],
+          drafts: [
+            { id: 'drf_1', kind: 'summary', member_id: 'mem_dad', title: 'Follow-up Lipid Panel Notes', payload: { member_id: 'mem_dad', title: 'Follow-up Lipid Panel Notes', category: 'Lab', date: today, provider: 'HAMS Hospital Lab', notes: 'Waiting for lab PDF upload before publishing.' }, updated_at: new Date().toISOString() }
+          ],
+          alerts: [
+            { id: 'al_1', category: 'missed_dose', severity: 'high', title: 'Morning Dose Watch · Durga Parajuli', message: 'Amlodipine 5 mg (08:00) is pending and has only 4 days of supply remaining.', read: false, created_at: new Date().toISOString() },
+            { id: 'al_2', category: 'emergency', severity: 'info', title: 'HAMS Hospital & 102 GPS Ready', message: 'HAMS Hospital (01-4377404), Road Ambulance (+977-9801904640), and Red Cross Blood Bank are synced offline.', read: false, created_at: new Date().toISOString() }
+          ],
+          ambulance: {
+            provider: 'HAMS Ambulance (+977-9801904640)',
+            lat: 27.7215, lng: 85.3204,
+            landmark: 'Lazimpat / Dhumbarahi, Kathmandu',
+            synced: true,
+            status: 'idle', // idle | dispatched | en_route | arrived
+            eta: 0,
+            dispatch_id: null
+          },
+          communications: [
+            { id: 'c_1', member_name: 'Durga Parajuli', channel: 'whatsapp', tone: 'gentle', lang: 'en', message: 'Hi Durga Parajuli, gentle reminder to take Amlodipine 5 mg with water.', created_at: new Date().toISOString() }
+          ]
+        };
+      }
+
+      const state = {
+        tab: 'dashboard',
+        memberId: 'all',
+        medSlot: 'all',
+        recCat: 'All',
+        recQuery: '',
+        bloodGroup: 'O+',
+        theme: 'light',
+        lang: 'en',
+        backendOnline: false,
+        session: null,
+        tourSeen: false,
+        tourStep: -1,
+        data: seedData()
+      };
+
+      /* =======================================================================
+         PERSISTENCE (FASTAPI SYNC + LOCALSTORAGE + INDEXEDDB FILES)
+         ======================================================================= */
+      function loadLocal() {
+        try {
+          const prefs = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+          if (prefs.theme === 'dark' || prefs.theme === 'light') state.theme = prefs.theme;
+          if (prefs.lang === 'ne' || prefs.lang === 'en') state.lang = prefs.lang;
+          state.tourSeen = Boolean(prefs.tourSeen);
+          const sess = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+          if (sess && sess.name) state.session = sess;
+          const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+          if (saved && Array.isArray(saved.members) && saved.members.length) {
+            state.data = Object.assign(seedData(), saved);
+          }
+        } catch (_) {}
+      }
+      function saveLocal() {
+        try {
+          localStorage.setItem(PREF_KEY, JSON.stringify({ theme: state.theme, lang: state.lang, tourSeen: state.tourSeen }));
+          if (state.session) localStorage.setItem(SESSION_KEY, JSON.stringify(state.session));
+          else localStorage.removeItem(SESSION_KEY);
+          localStorage.setItem(STORE_KEY, JSON.stringify(state.data));
+        } catch (_) {}
+      }
+
+      function openFileDb() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('files')) req.result.createObjectStore('files', { keyPath: 'id' }); };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      async function saveLocalFile(file) {
+        const id = uid('file');
+        const db = await openFileDb();
+        const buf = await file.arrayBuffer();
+        await new Promise((res, rej) => {
+          const tx = db.transaction('files', 'readwrite');
+          tx.objectStore('files').put({ id, name: file.name, type: file.type || 'application/octet-stream', size: file.size, buf });
+          tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+        });
+        return { id, name: file.name, size_bytes: file.size, local: true };
+      }
+      async function openStoredFile(fileMeta) {
+        if (fileMeta.url && state.backendOnline) { window.open(fileMeta.url, '_blank', 'noopener'); return; }
+        try {
+          const db = await openFileDb();
+          const rec = await new Promise((res, rej) => {
+            const tx = db.transaction('files', 'readonly');
+            const r = tx.objectStore('files').get(fileMeta.id);
+            r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+          });
+          if (rec && rec.buf) {
+            const url = URL.createObjectURL(new Blob([rec.buf], { type: rec.type }));
+            window.open(url, '_blank', 'noopener');
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+            return;
+          }
+        } catch (_) {}
+        toast(`Preview ready: ${fileMeta.name}`);
+      }
+
+      async function api(path, opts = {}) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 3500);
+        try {
+          const headers = Object.assign({}, opts.headers || {});
+          if (opts.body && !(opts.body instanceof FormData) && !headers['Content-Type']) {
+            headers['Content-Type'] = 'application/json';
+          }
+          const res = await fetch(path, Object.assign({}, opts, { headers, signal: ctrl.signal }));
+          clearTimeout(timer);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.status === 204 ? null : await res.json();
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      }
+
+      async function trySyncBackend() {
+        try {
+          const boot = await api('/api/bootstrap');
+          if (boot && Array.isArray(boot.members) && boot.members.length) {
+            state.backendOnline = true;
+            state.data.members = boot.members;
+            state.data.prescriptions = boot.prescriptions || [];
+            state.data.dose_logs = boot.dose_logs || [];
+            state.data.summaries = boot.summaries || [];
+            state.data.vitals = boot.vitals && boot.vitals.length ? boot.vitals : state.data.vitals;
+            state.data.drafts = boot.drafts || [];
+            state.data.alerts = (boot.alerts || []).map((a) => ({
+              id: a.id, category: a.category, severity: a.severity, title: a.title, message: a.message,
+              read: Boolean(a.is_read ?? a.read), created_at: a.created_at
+            }));
+            if (Array.isArray(boot.communications) && boot.communications.length) state.data.communications = boot.communications;
+            if (Array.isArray(boot.dispatches) && boot.dispatches.length) {
+              const d = boot.dispatches[0];
+              state.data.ambulance = {
+                provider: d.provider || '102 National Ambulance',
+                lat: d.latitude ?? 27.7215, lng: d.longitude ?? 85.3204,
+                landmark: d.landmark || 'Kathmandu Valley',
+                synced: true,
+                status: d.status === 'cancelled' ? 'idle' : (d.status || 'idle'),
+                eta: d.eta_minutes || 0,
+                dispatch_id: d.id
+              };
+            }
+            saveLocal();
+          }
+        } catch (_) {
+          state.backendOnline = false;
+        }
+      }
+
+      /* =======================================================================
+         HELPERS & CLINICAL LOGIC
+         ======================================================================= */
+      const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+      const memberById = (id) => state.data.members.find((m) => m.id === id) || null;
+      const filteredMembers = () => state.memberId === 'all' ? state.data.members : state.data.members.filter((m) => m.id === state.memberId);
+
+      function isDoseTaken(rxId, slot, date = todayIso()) {
+        return state.data.dose_logs.some((l) => l.date === date && l.prescription_id === rxId && l.slot === slot);
+      }
+
+      function getTodaySchedule() {
+        const today = todayIso();
+        const list = [];
+        state.data.prescriptions
+          .filter((rx) => rx.active !== false && (state.memberId === 'all' || rx.member_id === state.memberId))
+          .forEach((rx) => {
+            const mem = memberById(rx.member_id);
+            (rx.slots || ['morning']).forEach((slot) => {
+              const slotObj = SLOTS.find((s) => s.id === slot) || SLOTS[0];
+              list.push({
+                rx, slot, slotObj, member: mem,
+                taken: isDoseTaken(rx.id, slot, today)
+              });
+            });
+          });
+        const order = { morning: 0, afternoon: 1, evening: 2, night: 3 };
+        return list.sort((a, b) => (order[a.slot] ?? 9) - (order[b.slot] ?? 9));
+      }
+
+      function checkAllergy(memberId, medName) {
+        const mem = memberById(memberId);
+        if (!mem || !medName || !medName.trim()) return [];
+        const med = medName.trim().toLowerCase();
+        const warns = [];
+        (mem.allergies || []).forEach((allergy) => {
+          const al = allergy.toLowerCase();
+          if (med.includes(al) || al.includes(med)) {
+            warns.push({ allergy, reason: `Direct match with documented ${allergy} allergy.` });
+            return;
+          }
+          ALLERGY_CLASSES.forEach((cls) => {
+            const trig = cls.triggers.some((x) => al.includes(x));
+            const hit = cls.drugs.some((d) => med.includes(d));
+            if (trig && hit) {
+              warns.push({ allergy, reason: `Cross-reactivity risk (${cls.label}) with ${mem.name}'s ${allergy} allergy.` });
+            }
+          });
+        });
+        return warns;
+      }
+
+      function get7DayTrend() {
+        const schedule = getTodaySchedule();
+        const total = schedule.length || 1;
+        const todayTaken = schedule.filter((s) => s.taken).length;
+        const todayPct = Math.round((todayTaken / total) * 100);
+        const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        const base = [82, 90, 76, 88, 94, 85];
+        const out = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          out.push({ label: days[d.getDay()], pct: i === 0 ? todayPct : base[6 - i], today: i === 0 });
+        }
+        return out;
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const wrap = document.getElementById('toastWrap');
+        const el = document.getElementById('toastMsg');
+        el.textContent = msg;
+        wrap.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => wrap.classList.add('hidden'), 2800);
+      }
+
+      function themeIcon(mode) {
+        return mode === 'dark'
+          ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+          : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        const meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#090E14' : '#0D7A72');
+        const ico = themeIcon(state.theme);
+        document.getElementById('authThemeBtn').innerHTML = ico;
+        document.getElementById('hdrThemeBtn').innerHTML = ico;
+        document.getElementById('sideThemeBtn').textContent = state.theme === 'dark' ? (state.lang === 'ne' ? 'लाइट मोड' : 'Light Mode') : (state.lang === 'ne' ? 'डार्क मोड' : 'Dark Mode');
+        saveLocal();
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        toast(state.theme === 'dark' ? 'Midnight Slate Dark Mode' : 'Cool Alabaster Light Mode');
+      }
+
+      function toggleLang() {
+        state.lang = state.lang === 'en' ? 'ne' : 'en';
+        saveLocal();
+        renderAll();
+        if (state.tourStep >= 0) renderTourStep();
+        toast(state.lang === 'ne' ? 'नेपाली भाषा सक्रिय भयो' : 'Switched to English');
+      }
+
+      /* =======================================================================
+         CHROME & NAVIGATION RENDER
+         ======================================================================= */
+      function renderChrome() {
+        const unread = state.data.alerts.filter((a) => !a.read).length;
+        const drafts = state.data.drafts.length;
+        const activeMeds = state.data.prescriptions.filter((r) => r.active !== false).length;
+
+        document.getElementById('sideMedsCount').textContent = String(activeMeds);
+        document.getElementById('sideDraftsCount').textContent = String(drafts);
+        document.getElementById('sideAlertsCount').textContent = String(unread);
+        document.getElementById('hdrAlertDot').classList.toggle('hidden', unread === 0);
+        document.getElementById('hdrDraftDot').classList.toggle('hidden', drafts === 0);
+
+        document.getElementById('authLangBtn').textContent = state.lang === 'en' ? 'नेपाली' : 'English';
+        document.getElementById('hdrLangBtn').textContent = state.lang === 'en' ? 'ने' : 'EN';
+        document.getElementById('sideLangBtn').textContent = state.lang === 'en' ? 'नेपाली' : 'English';
+        document.getElementById('sideThemeBtn').textContent = state.theme === 'dark' ? (state.lang === 'ne' ? 'लाइट मोड' : 'Light Mode') : (state.lang === 'ne' ? 'डार्क मोड' : 'Dark Mode');
+
+        const syncTxt = state.backendOnline ? (state.lang === 'ne' ? 'लाइभ सिङ्क' : 'Live Synced') : (state.lang === 'ne' ? 'अफलाइन सुरक्षित' : 'Local Safe');
+        document.getElementById('syncBadgeSide').textContent = `Family Care · ${syncTxt}`;
+        document.getElementById('mobileSyncLbl').textContent = syncTxt;
+
+        // Nav labels
+        ['dashboard','meds','emergency','records','family'].forEach((k) => {
+          const d = document.querySelector(`[data-nav="${k}"]`);
+          const m = document.querySelector(`[data-nav-m="${k}"]`);
+          if (d) d.textContent = t(k);
+          if (m) m.textContent = t('m' + k[0].toUpperCase() + k.slice(1));
+        });
+        document.getElementById('sideDraftsLbl').textContent = t('savedDrafts');
+        document.getElementById('sideAlertsLbl').textContent = t('alerts');
+        document.getElementById('sideTourLbl').textContent = t('tour');
+
+        // Active tab highlight
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === state.tab);
+        });
+
+        // Header title & context-aware primary CTA
+        const titles = {
+          dashboard: [t('dashboard'), state.lang === 'ne' ? 'औषधि, स्वास्थ्य सूचक र नेपाल आपतकालीन तयारी' : 'Family medications, vitals, and Nepal emergency readiness', t('addMed')],
+          meds: [t('meds'), state.lang === 'ne' ? 'दैनिक तालिका, एलर्जी जाँच र रिफिल व्यवस्थापन' : 'Daily schedules, live drug-allergy guard, and refill tracking', t('addMed')],
+          emergency: [t('emergency'), state.lang === 'ne' ? 'HAMS अस्पताल, १०२ एम्बुलेन्स GPS र रक्त समूह' : 'HAMS Hospital 24/7 ER, Nepal 102 GPS sync, and blood matrix', 'SOS 102'],
+          records: [t('records'), state.lang === 'ne' ? 'ल्याब रिपोर्ट, डिस्चार्ज नोट र सुरक्षित फाइलहरू' : 'Lab reports, visit notes, file attachments, and drafts', '+ ' + t('uploadReport')],
+          family: [t('family'), state.lang === 'ne' ? 'सदस्य प्रोफाइल, रक्त समूह र डाक्टर सारांश' : 'Profiles, allergies, Medical ID, and account preferences', t('addMember')]
+        };
+        const [title, sub, cta] = titles[state.tab] || titles.dashboard;
+        document.getElementById('pageTitle').textContent = title;
+        document.getElementById('pageSub').textContent = sub;
+        const ctaBtn = document.getElementById('hdrPrimaryCta');
+        ctaBtn.textContent = cta;
+        ctaBtn.className = `btn btn-sm ${state.tab === 'emergency' ? 'btn-danger' : 'btn-primary'}`;
+
+        // Sidebar user card
+        const u = state.session || { name: 'Asim Upadhyay', phone: '+9779801000001' };
+        document.getElementById('sideUserBox').innerHTML = `
+          <div class="mini-av av-0" style="width:32px;height:32px;font-size:12px;">${esc(initials(u.name))}</div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(u.name)}</div>
+            <div style="font-size:11px;color:var(--muted);">${esc(u.phone)}</div>
+          </div>
+        `;
+
+        // Family Strip
+        const strip = document.getElementById('memberStrip');
+        strip.innerHTML = [
+          `<button type="button" class="m-chip all-chip ${state.memberId === 'all' ? 'active' : ''}" data-pick-member="all">${esc(t('allFamily'))} (${state.data.members.length})</button>`,
+          ...state.data.members.map((m, i) => `
+            <button type="button" class="m-chip ${state.memberId === m.id ? 'active' : ''}" data-pick-member="${esc(m.id)}">
+              <span class="mini-av av-${(m.color_idx ?? i) % 5}">${esc(initials(m.name))}</span>
+              <span>${esc(m.name)}</span>
+            </button>
+          `)
+        ].join('');
+      }
+
+      /* =======================================================================
+         TAB 1: EXECUTIVE DASHBOARD
+         ======================================================================= */
+      function renderDashboard() {
+        const schedule = getTodaySchedule();
+        const total = schedule.length;
+        const taken = schedule.filter((s) => s.taken).length;
+        const pct = total ? Math.round((taken / total) * 100) : 100;
+        const pending = schedule.filter((s) => !s.taken);
+        const hr = new Date().getHours();
+        const greet = hr < 12 ? t('goodMorning') : hr < 17 ? t('goodAfternoon') : t('goodEvening');
+        const activeMem = state.memberId === 'all' ? null : memberById(state.memberId);
+        const displayName = activeMem ? activeMem.name : ((state.session && state.session.name) ? state.session.name.split(' ')[0] : 'Asim');
+        const circ = 2 * Math.PI * 31;
+        const offset = circ - (pct / 100) * circ;
+        const vitals = state.data.vitals.filter((v) => state.memberId === 'all' || v.member_id === state.memberId).slice(0, 4);
+        const trend = get7DayTrend();
+        const bloodFocus = activeMem ? (activeMem.blood_group || 'O+') : 'O+ · A+ · B+';
+        const amb = state.data.ambulance;
+        const ambLabel = amb.status === 'idle' ? (amb.synced ? 'GPS Ready' : 'Tap to Sync') : (amb.status === 'arrived' ? 'Arrived' : `ETA ${amb.eta}m`);
+
+        return `
+          <!-- HERO OVERVIEW BANNER -->
+          <section class="overview-banner">
+            <div class="overview-top">
+              <div style="min-width:0;">
+                <div class="overview-eyebrow">${new Date().toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })} · ${activeMem ? esc(activeMem.relation || 'Member') : esc(t('allFamily'))}</div>
+                <h2 class="overview-heading">${esc(greet)}, ${esc(displayName)}</h2>
+                <div class="overview-desc num">${taken} of ${total} ${esc(t('dosesTaken'))} · ${pending.length === 0 ? esc(t('allOnTrack')) : `${pending.length} pending`}</div>
+              </div>
+              <div class="ring-box" aria-label="Adherence ${pct}%">
+                <svg width="76" height="76" viewBox="0 0 76 76">
+                  <circle cx="38" cy="38" r="31" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" />
+                  <circle cx="38" cy="38" r="31" fill="none" stroke="#5EEAD4" stroke-width="6" stroke-linecap="round"
+                    stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" />
+                </svg>
+                <div class="ring-label">
+                  <div class="ring-pct num">${pct}%</div>
+                  <div class="ring-cap">${esc(t('adherence'))}</div>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row-3" style="position:relative;z-index:1;">
+              <button type="button" class="btn btn-sm hero-btn" data-open="med-form">${esc(t('addMed'))}</button>
+              <button type="button" class="btn btn-sm hero-btn" data-open="record-form">${esc(t('uploadReport'))}</button>
+              <button type="button" class="btn btn-sm hero-btn" data-open="vital-form">${esc(t('logVital'))}</button>
+            </div>
+          </section>
+
+          <!-- 4 EXECUTIVE KPI SUMMARY CARDS (CLEAN, DISTINCT METRICS) -->
+          <section class="kpi-grid">
+            <button type="button" class="kpi-card" data-jump="meds">
+              <div class="kpi-top"><span class="kpi-label">${esc(t('meds'))}</span><span class="pill pill-brand num">${taken}/${total}</span></div>
+              <div class="kpi-val num">${state.data.prescriptions.filter((r) => r.active !== false && (state.memberId === 'all' || r.member_id === state.memberId)).length} Active</div>
+              <div class="kpi-bar"><span style="width:${pct}%"></span></div>
+            </button>
+            <button type="button" class="kpi-card" data-open="${pending.length ? 'caregiver-first' : 'alerts'}">
+              <div class="kpi-top"><span class="kpi-label">${esc(t('caregiverWatch'))}</span><span class="pill ${pending.length ? 'pill-warn' : 'pill-success'} num">${pending.length}</span></div>
+              <div class="kpi-val num">${pending.length ? `${pending.length} Pending` : 'On Track'}</div>
+              <div class="kpi-meta">${pending.length ? 'Tap to auto-draft reminder' : 'No missed doses'}</div>
+            </button>
+            <button type="button" class="kpi-card" data-jump="emergency">
+              <div class="kpi-top"><span class="kpi-label">Blood &amp; HAMS ER</span><span class="pill pill-danger">24/7</span></div>
+              <div class="kpi-val num" style="color:var(--danger);">${esc(bloodFocus)}</div>
+              <div class="kpi-meta">HAMS 01-4377404</div>
+            </button>
+            <button type="button" class="kpi-card" data-jump="emergency">
+              <div class="kpi-top"><span class="kpi-label">Ambulance 102</span><span class="pill pill-success">${esc(ambLabel)}</span></div>
+              <div class="kpi-val" style="font-size:17px;">${esc(amb.landmark.split(',')[0])}</div>
+              <div class="kpi-meta num">${amb.lat.toFixed(3)}, ${amb.lng.toFixed(3)}</div>
+            </button>
+          </section>
+
+          <!-- MAIN 2-COLUMN WORKSPACE -->
+          <div class="dash-grid">
+            <!-- LEFT: TODAY'S MEDICATION SCHEDULE -->
+            <section class="card" id="tourTargetSchedule">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">${esc(t('todaySchedule'))}</h3>
+                  <div class="card-sub">Tap any circle to mark taken · instant family sync</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" data-jump="meds">Manage</button>
+              </div>
+              <div class="list-stack">
+                ${schedule.length ? schedule.map((item) => {
+                  const low = (item.rx.supply_days ?? 30) <= (item.rx.refill_threshold ?? 7);
+                  return `
+                    <div class="dose-row ${item.taken ? 'taken' : ''}">
+                      <button type="button" class="dose-check" data-toggle-dose="${esc(item.rx.id)}|${esc(item.slot)}" aria-label="Toggle ${esc(item.rx.name)}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      </button>
+                      <div class="dose-info">
+                        <div class="dose-name">
+                          <span>${esc(item.rx.name)} ${esc(item.rx.dosage)}</span>
+                          <span class="pill">${esc(state.lang === 'ne' ? item.slotObj.ne : item.slotObj.en)} · ${item.slotObj.time}</span>
+                          ${low ? `<span class="pill pill-warn num">${item.rx.supply_days}d left</span>` : ''}
+                        </div>
+                        <div class="dose-meta">${esc(item.member ? item.member.name : '')} · ${esc(item.rx.meal_rule || item.rx.doctor || 'Daily schedule')}</div>
+                      </div>
+                      <div class="dose-actions">
+                        ${low ? `<button type="button" class="btn btn-sm btn-secondary" data-refill="${esc(item.rx.id)}">${esc(t('refillBtn'))}</button>` : ''}
+                        ${!item.taken ? `<button type="button" class="btn btn-sm btn-ghost" data-remind="${esc(item.rx.id)}|${esc(item.slot)}">${esc(t('remind'))}</button>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('') : `<div style="text-align:center;padding:24px;color:var(--muted);">No scheduled medicines for this filter.</div>`}
+              </div>
+            </section>
+
+            <!-- RIGHT: CAREGIVER WATCH + 7-DAY TREND -->
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">${esc(t('caregiverWatch'))}</h3>
+                    <div class="card-sub">Bilingual EN / नेपाली reminders for pending doses</div>
+                  </div>
+                  <span class="pill ${pending.length ? 'pill-warn' : 'pill-success'} num">${pending.length ? `${pending.length} Pending` : 'Clear'}</span>
+                </div>
+                ${pending.length ? `
+                  <div class="list-stack">
+                    ${pending.slice(0, 3).map((item, idx) => `
+                      <div class="watch-item">
+                        <div class="watch-head">
+                          <div class="avatar av-${(item.member?.color_idx ?? idx) % 5}" style="width:36px;height:36px;border-radius:10px;font-size:12px;">${esc(initials(item.member?.name || '?'))}</div>
+                          <div style="min-width:0;flex:1;">
+                            <div style="font-weight:700;font-size:13.5px;">${esc(item.member?.name || '')} · ${esc(item.rx.name)}</div>
+                            <div style="font-size:12px;color:var(--muted);">${esc(item.rx.dosage)} · ${esc(state.lang === 'ne' ? item.slotObj.ne : item.slotObj.en)} (${item.slotObj.time})</div>
+                          </div>
+                        </div>
+                        <div class="btn-row-2">
+                          <button type="button" class="btn btn-sm btn-primary" data-remind="${esc(item.rx.id)}|${esc(item.slot)}">${esc(t('remind'))}</button>
+                          <button type="button" class="btn btn-sm btn-secondary" data-toggle-dose="${esc(item.rx.id)}|${esc(item.slot)}">${esc(t('markTaken'))}</button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `<div style="padding:18px;text-align:center;border-radius:12px;background:var(--success-soft);color:var(--success);font-weight:600;">✓ ${esc(t('allOnTrack'))}</div>`}
+              </section>
+
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">${esc(t('trendTitle'))}</h3>
+                    <div class="card-sub">Daily family adherence consistency</div>
+                  </div>
+                  <span class="pill pill-brand num">${pct}% Today</span>
+                </div>
+                <div class="chart-bars">
+                  ${trend.map((d) => `
+                    <div class="bar-col ${d.today ? 'today' : ''}">
+                      <span class="bar-pct num">${d.pct}%</span>
+                      <div class="bar-track"><div class="bar-fill" style="height:${Math.max(8, d.pct)}%"></div></div>
+                      <span class="bar-day">${d.label}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- ROW 3: FAMILY VITALS + QUICK EMERGENCY STRIP -->
+          <div class="two-col">
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">${esc(t('vitalsTitle'))}</h3>
+                  <div class="card-sub">Blood pressure, SpO₂, and fasting glucose</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" data-open="vital-form">+ ${esc(t('logVital'))}</button>
+              </div>
+              <div class="vitals-grid">
+                ${vitals.map((v) => {
+                  const m = memberById(v.member_id);
+                  const cls = v.tone === 'warn' ? 'pill-warn' : v.tone === 'danger' ? 'pill-danger' : 'pill-success';
+                  return `
+                    <div class="vital-card">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                        <span style="font-size:11.5px;font-weight:600;color:var(--muted);">${esc(v.label)}</span>
+                        <span class="pill ${cls}" style="font-size:10.5px;">${esc(v.status)}</span>
+                      </div>
+                      <div class="vital-val num">${esc(v.value)} <span class="vital-unit">${esc(v.unit)}</span></div>
+                      <div style="font-size:11.5px;color:var(--muted);">${esc(m ? m.name : '')}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <section class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <div class="card-head" style="margin-bottom:8px;">
+                  <div>
+                    <h3 class="card-title">${esc(t('quickEmergency'))}</h3>
+                    <div class="card-sub">${esc(HAMS.address)}</div>
+                  </div>
+                  <span class="pill pill-danger">24/7 ER</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;">
+                  <div class="vital-card">
+                    <span style="font-size:11px;color:var(--muted);font-weight:600;">HAMS 24/7 ER</span>
+                    <div class="num" style="font-weight:800;font-size:15px;">${HAMS.er}</div>
+                    <span style="font-size:11px;color:var(--muted);">Ambulance: 9801904640</span>
+                  </div>
+                  <div class="vital-card">
+                    <span style="font-size:11px;color:var(--muted);font-weight:600;">Nepal National</span>
+                    <div class="num" style="font-weight:800;font-size:15px;">102 Ambulance</div>
+                    <span style="font-size:11px;color:var(--muted);">Blood Bank: 01-4288485</span>
+                  </div>
+                </div>
+              </div>
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-danger" data-dial="HAMS Hospital 24/7 ER|${HAMS.er}|Dhumbarahi, Kathmandu">Call HAMS ER</button>
+                <button type="button" class="btn btn-secondary" data-jump="emergency">Open SOS Hub</button>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      /* =======================================================================
+         TAB 2: MEDICATIONS & PRESCRIPTIONS
+         ======================================================================= */
+      function renderMeds() {
+        const meds = state.data.prescriptions.filter((rx) => {
+          if (state.memberId !== 'all' && rx.member_id !== state.memberId) return false;
+          if (state.medSlot !== 'all' && !(rx.slots || []).includes(state.medSlot)) return false;
+          return true;
+        });
+
+        return `
+          <div class="card" id="tourTargetMedsList">
+            <div class="card-head" style="flex-wrap:wrap;">
+              <div>
+                <h3 class="card-title">${esc(t('meds'))} (${meds.length})</h3>
+                <div class="card-sub">Filter by schedule slot · includes live allergy safety check &amp; 1-tap refills</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" data-open="med-form">${esc(t('addMed'))}</button>
+            </div>
+            <div class="seg-tabs" style="margin-bottom:14px;">
+              <button type="button" class="seg-btn ${state.medSlot === 'all' ? 'active' : ''}" data-med-slot="all">All Slots</button>
+              ${SLOTS.map((s) => `<button type="button" class="seg-btn ${state.medSlot === s.id ? 'active' : ''}" data-med-slot="${s.id}">${esc(state.lang === 'ne' ? s.ne : s.en)} · ${s.time}</button>`).join('')}
+            </div>
+
+            <div class="list-stack">
+              ${meds.length ? meds.map((rx) => {
+                const mem = memberById(rx.member_id);
+                const low = (rx.supply_days ?? 30) <= (rx.refill_threshold ?? 7);
+                return `
+                  <div class="dose-row" style="flex-direction:column;align-items:stretch;gap:10px;">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                      <div>
+                        <div class="dose-name">
+                          <span>${esc(rx.name)}</span>
+                          <span class="pill pill-brand">${esc(rx.dosage || 'Standard')}</span>
+                          <span class="pill ${low ? 'pill-warn' : 'pill-success'} num">${rx.supply_days ?? 30}d supply</span>
+                        </div>
+                        <div class="dose-meta">${esc(mem ? mem.name : '')} · ${esc(rx.doctor || 'Prescribed')} · ${esc(rx.meal_rule || '')}</div>
+                      </div>
+                      <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn btn-sm btn-secondary" data-edit-med="${esc(rx.id)}">Edit</button>
+                        <button type="button" class="btn btn-sm btn-danger-soft" data-del-med="${esc(rx.id)}">Delete</button>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        ${(rx.slots || ['morning']).map((slot) => {
+                          const taken = isDoseTaken(rx.id, slot);
+                          const so = SLOTS.find((x) => x.id === slot) || SLOTS[0];
+                          return `<button type="button" class="btn btn-sm ${taken ? 'btn-primary' : 'btn-ghost'}" data-toggle-dose="${esc(rx.id)}|${slot}">${taken ? '✓ ' : ''}${esc(state.lang === 'ne' ? so.ne : so.en)}</button>`;
+                        }).join('')}
+                      </div>
+                      <div style="display:flex;gap:6px;">
+                        <button type="button" class="btn btn-sm btn-secondary" data-refill="${esc(rx.id)}">${esc(t('refillBtn'))}</button>
+                        <button type="button" class="btn btn-sm btn-ghost" data-remind="${esc(rx.id)}|${(rx.slots || ['morning'])[0]}">${esc(t('remind'))}</button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('') : `<div style="text-align:center;padding:28px;color:var(--muted);">No prescriptions match this filter.</div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      /* =======================================================================
+         TAB 3: EMERGENCY, HAMS HOSPITAL, 102 GPS & BLOOD COMPATIBILITY
+         ======================================================================= */
+      function renderEmergency() {
+        const amb = state.data.ambulance;
+        const bc = BLOOD_COMPAT[state.bloodGroup] || BLOOD_COMPAT['O+'];
+        const stages = ['locating', 'dispatched', 'en_route', 'arrived'];
+        const curIdx = amb.status === 'idle' ? (amb.synced ? 0 : -1) : stages.indexOf(amb.status);
+
+        return `
+          <!-- SOS HERO -->
+          <section class="sos-banner">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;">Nepal Emergency Response</div>
+                <h2 style="font-size:21px;color:#fff;margin-top:2px;">HAMS Hospital &amp; 102 Ambulance Hub</h2>
+                <div style="font-size:13px;opacity:0.88;margin-top:3px;">Direct ER dial, live Kathmandu GPS dispatch, and blood group compatibility.</div>
+              </div>
+              <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;">+977 Nepal</span>
+            </div>
+            <div class="btn-row-2">
+              <button type="button" class="btn" style="background:#fff;color:#9F1239;font-weight:800;" data-dial="Nepal National Ambulance|102|24/7 Emergency Dispatch">Call 102 Ambulance</button>
+              <button type="button" class="btn hero-btn" data-dial="HAMS Hospital 24/7 ER|${HAMS.er}|Dhumbarahi, Kathmandu">Call HAMS 01-4377404</button>
+            </div>
+          </section>
+
+          <div class="two-col">
+            <!-- FEATURED #1: HAMS HOSPITAL -->
+            <section class="hams-box" id="tourTargetHams">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                <div>
+                  <span class="pill pill-danger" style="margin-bottom:6px;">#1 Featured · Kathmandu</span>
+                  <h3 style="font-size:17px;">${esc(HAMS.short)}</h3>
+                  <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${esc(HAMS.address)}</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" data-map="${esc(HAMS.short)}|${HAMS.lat}|${HAMS.lng}|${esc(HAMS.address)}">Map Pin</button>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+                <div class="vital-card"><span style="font-size:10.5px;color:var(--muted);font-weight:600;">24/7 ER</span><div class="num" style="font-weight:800;font-size:13px;">${HAMS.er}</div></div>
+                <div class="vital-card"><span style="font-size:10.5px;color:var(--muted);font-weight:600;">Road Amb</span><div class="num" style="font-weight:800;font-size:12.5px;">9801904640</div></div>
+                <div class="vital-card"><span style="font-size:10.5px;color:var(--muted);font-weight:600;">Heli Rescue</span><div class="num" style="font-weight:800;font-size:12.5px;">9801904643</div></div>
+              </div>
+              <div class="btn-row-3">
+                <button type="button" class="btn btn-sm btn-danger" data-dial="HAMS Hospital 24/7 ER|${HAMS.er}|Alt: ${HAMS.erAlt}">Call ER</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-dial="HAMS Road Ambulance|${HAMS.ambulance}|24/7 ALS Ambulance">Ambulance</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-dial="HAMS Heli Rescue (HEMS)|${HAMS.heli}|24/7 Air Rescue">Heli EMS</button>
+              </div>
+            </section>
+
+            <!-- LIVE AMBULANCE GPS SYNC & DISPATCH -->
+            <section class="card" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card-head" style="margin-bottom:0;">
+                <div>
+                  <h3 class="card-title">Ambulance GPS Sync &amp; Dispatch</h3>
+                  <div class="card-sub num">${esc(amb.landmark)} (${amb.lat.toFixed(4)}, ${amb.lng.toFixed(4)})</div>
+                </div>
+                <span class="pill ${amb.status === 'idle' ? 'pill-success' : 'pill-danger'}">${amb.status === 'idle' ? 'GPS Ready' : amb.status.toUpperCase()}</span>
+              </div>
+              <div class="stepper">
+                <div class="step-chip ${curIdx >= 0 ? 'on' : ''}">1. Synced</div>
+                <div class="step-chip ${curIdx >= 1 ? 'on' : ''}">2. Dispatched</div>
+                <div class="step-chip ${curIdx >= 2 ? 'on' : ''}">3. En Route</div>
+                <div class="step-chip ${curIdx >= 3 ? 'on' : ''}">4. Arrived</div>
+              </div>
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-sm btn-secondary" id="syncGpsBtn">Sync Live GPS</button>
+                ${amb.status === 'idle'
+                  ? `<button type="button" class="btn btn-sm btn-danger" id="dispatchAmbBtn">Dispatch 102 / HAMS</button>`
+                  : `<button type="button" class="btn btn-sm btn-primary" id="advanceAmbBtn">${amb.status === 'arrived' ? 'Reset Tracker' : 'Advance Status'}</button>`}
+              </div>
+              ${amb.status !== 'idle' ? `<div style="font-size:12px;color:var(--muted);">Active unit: <strong>${esc(amb.provider)}</strong> · ETA <strong class="num">${amb.eta} min</strong> · <button type="button" id="cancelAmbBtn" style="border:0;background:none;color:var(--danger);font-weight:700;padding:0;">Cancel</button></div>` : ''}
+            </section>
+          </div>
+
+          <div class="two-col">
+            <!-- BLOOD GROUP COMPATIBILITY MATRIX -->
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Blood Group Compatibility</h3>
+                  <div class="card-sub">Tap a blood group to see safe donors &amp; Red Cross request</div>
+                </div>
+                <span class="pill pill-danger">${esc(state.bloodGroup)}</span>
+              </div>
+              <div class="blood-grid" style="margin-bottom:14px;">
+                ${Object.keys(BLOOD_COMPAT).map((bg) => `<button type="button" class="blood-btn ${state.bloodGroup === bg ? 'active' : ''}" data-blood="${bg}">${bg}</button>`).join('')}
+              </div>
+              <div style="padding:12px 14px;border-radius:12px;background:var(--surface-2);display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+                <div style="font-size:12.5px;"><strong>Can Receive From:</strong> ${bc.receive.map((x) => `<span class="pill pill-success" style="margin:2px;">${x}</span>`).join('')}</div>
+                <div style="font-size:12.5px;"><strong>Can Donate To:</strong> ${bc.donate.map((x) => `<span class="pill pill-info" style="margin:2px;">${x}</span>`).join('')}</div>
+                <div style="font-size:12px;color:var(--muted);">${esc(bc.role)} · Family match: ${esc(state.data.members.filter((m) => bc.receive.includes(m.blood_group)).map((m) => `${m.name} (${m.blood_group})`).join(', ') || 'Contact Red Cross')}</div>
+              </div>
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-sm btn-danger" id="bloodDraftBtn">Request ${esc(state.bloodGroup)} Draft</button>
+                <button type="button" class="btn btn-sm btn-secondary" data-dial="Nepal Red Cross Blood Bank|+977-1-4288485|Soalteemode, Kathmandu">Call Blood Bank</button>
+              </div>
+            </section>
+
+            <!-- NEPAL HOTLINES & KATHMANDU HOSPITALS -->
+            <section class="card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">Nepal Emergency Directory</h3>
+                  <div class="card-sub">National hotlines &amp; Kathmandu referral hospitals</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;">
+                ${NEPAL_HOTLINES.map((h) => `
+                  <button type="button" class="vital-card" style="text-align:left;cursor:pointer;" data-dial="${esc(h.name)}|${esc(h.num)}|Nepal Emergency (${h.tag})">
+                    <div style="display:flex;justify-content:space-between;align-items:center;"><span class="num" style="font-weight:800;font-size:15px;color:var(--danger);">${esc(h.num)}</span><span class="pill" style="font-size:10px;">${esc(h.tag)}</span></div>
+                    <div style="font-size:12px;font-weight:600;color:var(--ink);">${esc(state.lang === 'ne' ? h.ne : h.name)}</div>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="list-stack">
+                ${KATHMANDU_HOSPITALS.map((h) => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);">
+                    <div style="min-width:0;">
+                      <div style="font-weight:700;font-size:13px;">${esc(h.name)}</div>
+                      <div style="font-size:11.5px;color:var(--muted);">${esc(h.area)} · <span class="num">${esc(h.phone)}</span></div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-shrink:0;">
+                      <button type="button" class="btn btn-sm btn-secondary" data-dial="${esc(h.name)}|${esc(h.phone)}|${esc(h.area)}">Call</button>
+                      <button type="button" class="btn btn-sm btn-ghost" data-map="${esc(h.name)}|${h.lat}|${h.lng}|${esc(h.area)}">Map</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      /* =======================================================================
+         TAB 4: MEDICAL RECORDS & SUMMARIES
+         ======================================================================= */
+      function renderRecords() {
+        const q = state.recQuery.trim().toLowerCase();
+        const cats = ['All', 'Lab', 'Visit', 'Discharge', 'Imaging'];
+        const recs = state.data.summaries.filter((s) => {
+          if (state.memberId !== 'all' && s.member_id !== state.memberId) return false;
+          if (state.recCat !== 'All' && s.category !== state.recCat) return false;
+          if (q && !`${s.title} ${s.provider} ${s.notes}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        return `
+          <div class="card" id="tourTargetRecords">
+            <div class="card-head" style="flex-wrap:wrap;">
+              <div>
+                <h3 class="card-title">${esc(t('records'))} (${recs.length})</h3>
+                <div class="card-sub">Search labs, doctor visits, discharge notes, and uploaded PDF/photo attachments</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" data-open="record-form">+ ${esc(t('uploadReport'))}</button>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+              <input id="recSearchInput" class="input" style="flex:1;min-width:200px;min-height:40px;" type="search" value="${esc(state.recQuery)}" placeholder="Search reports, doctors, or findings..." />
+              <div class="seg-tabs">
+                ${cats.map((c) => `<button type="button" class="seg-btn ${state.recCat === c ? 'active' : ''}" data-rec-cat="${c}">${c}</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="list-stack">
+              ${recs.length ? recs.map((s) => {
+                const m = memberById(s.member_id);
+                return `
+                  <div class="dose-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                      <div>
+                        <div class="dose-name">
+                          <span>${esc(s.title)}</span>
+                          <span class="pill pill-info">${esc(s.category || 'General')}</span>
+                        </div>
+                        <div class="dose-meta">${esc(m ? m.name : '')} · ${esc(s.provider || 'Clinic')} · <span class="num">${esc(s.date)}</span></div>
+                      </div>
+                      <button type="button" class="btn btn-sm btn-danger-soft" data-del-rec="${esc(s.id)}">Delete</button>
+                    </div>
+                    <p style="margin:0;font-size:13px;color:var(--ink-2);">${esc(s.notes || 'No summary notes provided.')}</p>
+                    ${(s.files && s.files.length) ? `
+                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        ${s.files.map((f) => `<button type="button" class="btn btn-sm btn-secondary" data-open-file="${esc(s.id)}|${esc(f.id)}">📎 ${esc(f.name)}</button>`).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('') : `<div style="text-align:center;padding:28px;color:var(--muted);">No medical records found.</div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      /* =======================================================================
+         TAB 5: FAMILY CIRCLE, MEDICAL ID & SETTINGS
+         ======================================================================= */
+      function renderFamily() {
+        const u = state.session || { name: 'Asim Upadhyay', phone: '+9779801000001' };
+        return `
+          <div class="card" id="tourTargetFamilyGrid">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">${esc(t('family'))} (${state.data.members.length})</h3>
+                <div class="card-sub">Blood groups, documented allergies, ICE contacts, and 1-tap Doctor Briefs</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" data-open="member-form">${esc(t('addMember'))}</button>
+            </div>
+            <div class="two-col">
+              ${state.data.members.map((m, i) => `
+                <div class="dose-row" style="flex-direction:column;align-items:stretch;gap:12px;">
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <div class="avatar av-${(m.color_idx ?? i) % 5}">${esc(initials(m.name))}</div>
+                    <div style="min-width:0;flex:1;">
+                      <div style="font-weight:800;font-size:15px;">${esc(m.name)}</div>
+                      <div style="font-size:12px;color:var(--muted);">${esc(m.relation || 'Family')} · <span class="num">${esc(m.phone || 'No phone')}</span></div>
+                    </div>
+                    <span class="pill pill-danger num">${esc(m.blood_group || '—')}</span>
+                  </div>
+                  <div style="font-size:12.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:4px;">
+                    <div><strong>Allergies:</strong> ${(m.allergies && m.allergies.length) ? m.allergies.map((a) => `<span class="pill pill-warn">${esc(a)}</span>`).join(' ') : '<span style="color:var(--muted);">None documented</span>'}</div>
+                    <div><strong>ICE Contact:</strong> ${esc(m.emergency_contact_name || 'Not set')} ${m.emergency_contact_phone ? `(<span class="num">${esc(m.emergency_contact_phone)}</span>)` : ''}</div>
+                  </div>
+                  <div class="btn-row-2">
+                    <button type="button" class="btn btn-sm btn-primary" data-doctor-brief="${esc(m.id)}">Doctor Brief</button>
+                    <button type="button" class="btn btn-sm btn-secondary" data-edit-member="${esc(m.id)}">Edit Profile</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="two-col">
+            <section class="card">
+              <div class="card-head">
+                <div><h3 class="card-title">Signed-In Account</h3><div class="card-sub">Edit your account name or phone anytime</div></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                <div>
+                  <div style="font-weight:700;font-size:15px;">${esc(u.name)}</div>
+                  <div style="font-size:12.5px;color:var(--muted);" class="num">${esc(u.phone)}</div>
+                </div>
+                <span class="pill pill-success">Verified</span>
+              </div>
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-sm btn-secondary" id="editAccountBtn">Edit Account</button>
+                <button type="button" class="btn btn-sm btn-danger-soft" id="signOutBtn">Sign Out</button>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <div><h3 class="card-title">Preferences &amp; Data</h3><div class="card-sub">Appearance, language, tour, and portable backup</div></div>
+              </div>
+              <div class="btn-row-2" style="margin-bottom:10px;">
+                <button type="button" class="btn btn-sm btn-secondary" id="famThemeBtn">${state.theme === 'dark' ? 'Switch to Light' : 'Switch to Dark'}</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="famLangBtn">${state.lang === 'en' ? 'नेपाली भाषा' : 'Switch to English'}</button>
+              </div>
+              <div class="btn-row-2" style="margin-bottom:10px;">
+                <button type="button" class="btn btn-sm btn-primary" id="famTourBtn">Replay Spotlight Tour</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="famDraftsBtn">Saved Drafts (${state.data.drafts.length})</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" style="width:100%;" id="exportJsonBtn">Export Backup JSON</button>
+            </section>
+          </div>
+        `;
+      }
+
+      /* =======================================================================
+         MODALS: ADD/EDIT MED, RECORD, VITAL, MEMBER, AUTO-DRAFT, DRAFTS, ALERTS, DIAL, DOCTOR BRIEF
+         ======================================================================= */
+      function showModal(title, bodyHtml) {
+        const root = document.getElementById('modalRoot');
+        root.innerHTML = `
+          <div class="modal-backdrop" id="modalBackdrop">
+            <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+              <div class="modal-head">
+                <h3 style="font-size:17px;">${esc(title)}</h3>
+                <button type="button" class="btn-icon" id="modalCloseBtn" aria-label="Close">✕</button>
+              </div>
+              ${bodyHtml}
+            </div>
+          </div>
+        `;
+        document.getElementById('modalCloseBtn').onclick = closeModal;
+        document.getElementById('modalBackdrop').onclick = (e) => { if (e.target.id === 'modalBackdrop') closeModal(); };
+      }
+      function closeModal() { document.getElementById('modalRoot').innerHTML = ''; }
+
+      function openMedForm(existing = null, draftId = null) {
+        const defaultMem = existing?.member_id || (state.memberId !== 'all' ? state.memberId : state.data.members[0]?.id || 'mem_me');
+        const curSlots = existing?.slots || ['morning'];
+        showModal(existing ? 'Edit Prescription' : 'Add Prescription', `
+          <form id="medForm" novalidate>
+            <div class="field">
+              <label for="fMedMember">Family Member</label>
+              <select id="fMedMember" class="select">
+                ${state.data.members.map((m) => `<option value="${esc(m.id)}" ${m.id === defaultMem ? 'selected' : ''}>${esc(m.name)} (${esc(m.relation)})</option>`).join('')}
+              </select>
+            </div>
+            <div id="liveAllergyBox" class="allergy-alert hidden"></div>
+            <div class="btn-row-2">
+              <div class="field"><label for="fMedName">Medicine Name *</label><input id="fMedName" class="input" value="${esc(existing?.name || '')}" placeholder="e.g., Metformin" /></div>
+              <div class="field"><label for="fMedDose">Dosage *</label><input id="fMedDose" class="input" value="${esc(existing?.dosage || '')}" placeholder="e.g., 500 mg" /></div>
+            </div>
+            <div class="field">
+              <label>Schedule Slots *</label>
+              <div class="btn-row-2">
+                ${SLOTS.map((s) => `<label style="display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;cursor:pointer;"><input type="checkbox" name="slots" value="${s.id}" ${curSlots.includes(s.id) ? 'checked' : ''} /> <span>${s.en} (${s.time})</span></label>`).join('')}
+              </div>
+            </div>
+            <div class="btn-row-2">
+              <div class="field"><label for="fMedMeal">Instructions</label><input id="fMedMeal" class="input" value="${esc(existing?.meal_rule || '')}" placeholder="After breakfast" /></div>
+              <div class="field"><label for="fMedSupply">Supply (days)</label><input id="fMedSupply" class="input" type="number" min="1" max="365" value="${existing?.supply_days ?? 30}" /></div>
+            </div>
+            <div class="field"><label for="fMedDoc">Doctor / Hospital</label><input id="fMedDoc" class="input" value="${esc(existing?.doctor || 'HAMS Hospital, Dhumbarahi')}" /></div>
+            <div id="fMedErr" class="field-err hidden" style="margin-bottom:10px;"></div>
+            <div class="btn-row-2">
+              <button type="button" class="btn btn-secondary" id="saveMedDraftBtn">Save Draft</button>
+              <button type="submit" class="btn btn-primary">${existing ? 'Update Medicine' : 'Save Medicine'}</button>
+            </div>
+          </form>
+        `);
+        const runAllergy = () => {
+          const warns = checkAllergy(document.getElementById('fMedMember').value, document.getElementById('fMedName').value);
+          const box = document.getElementById('liveAllergyBox');
+          if (warns.length) {
+            box.innerHTML = `<strong>Clinical Allergy Warning:</strong> ${esc(warns[0].reason)}`;
+            box.classList.remove('hidden');
+          } else { box.classList.add('hidden'); }
+        };
+        document.getElementById('fMedName').addEventListener('input', runAllergy);
+        document.getElementById('fMedMember').addEventListener('change', runAllergy);
+        runAllergy();
+
+        const collect = () => ({
+          member_id: document.getElementById('fMedMember').value,
+          name: document.getElementById('fMedName').value.trim(),
+          dosage: document.getElementById('fMedDose').value.trim(),
+          slots: [...document.querySelectorAll('#medForm input[name="slots"]:checked')].map((i) => i.value),
+          meal_rule: document.getElementById('fMedMeal').value.trim(),
+          supply_days: Math.max(1, parseInt(document.getElementById('fMedSupply').value, 10) || 30),
+          doctor: document.getElementById('fMedDoc').value.trim(),
+          active: true, refill_threshold: 7
+        });
+
+        document.getElementById('saveMedDraftBtn').onclick = async () => {
+          const p = collect();
+          const draft = { id: draftId || uid('drf'), kind: 'prescription', member_id: p.member_id, title: p.name || 'Untitled Medicine', payload: p, updated_at: new Date().toISOString() };
+          state.data.drafts = [draft, ...state.data.drafts.filter((d) => d.id !== draft.id)];
+          if (state.backendOnline) api('/api/drafts', { method: 'POST', body: JSON.stringify({ kind: 'prescription', member_id: p.member_id, title: draft.title, payload: p }) }).catch(() => {});
+          saveLocal(); closeModal(); renderAll(); toast('Prescription saved to Drafts');
+        };
+
+        document.getElementById('medForm').onsubmit = async (e) => {
+          e.preventDefault();
+          const p = collect();
+          const err = document.getElementById('fMedErr');
+          if (p.name.length < 2) { err.textContent = 'Enter a medicine name (at least 2 characters).'; err.classList.remove('hidden'); return; }
+          if (!p.dosage) { err.textContent = 'Enter dosage (e.g., 500 mg).'; err.classList.remove('hidden'); return; }
+          if (!p.slots.length) { err.textContent = 'Select at least one schedule slot.'; err.classList.remove('hidden'); return; }
+          if (existing && existing.id) {
+            Object.assign(existing, p);
+            if (state.backendOnline) api(`/api/prescriptions/${existing.id}`, { method: 'PUT', body: JSON.stringify(p) }).catch(() => {});
+          } else {
+            let created = Object.assign({ id: uid('rx') }, p);
+            if (state.backendOnline) { try { created = await api('/api/prescriptions', { method: 'POST', body: JSON.stringify(p) }); } catch (_) {} }
+            state.data.prescriptions.unshift(created);
+          }
+          if (draftId) state.data.drafts = state.data.drafts.filter((d) => d.id !== draftId);
+          saveLocal(); closeModal(); renderAll(); toast(`${p.name} saved`);
+        };
+      }
+
+      function openRecordForm(existing = null, draftId = null) {
+        const defaultMem = existing?.member_id || (state.memberId !== 'all' ? state.memberId : state.data.members[0]?.id || 'mem_me');
+        showModal(draftId ? 'Resume Report Draft' : 'Upload Medical Report', `
+          <form id="recForm" novalidate>
+            <div class="btn-row-2">
+              <div class="field">
+                <label for="fRecMember">Family Member</label>
+                <select id="fRecMember" class="select">
+                  ${state.data.members.map((m) => `<option value="${esc(m.id)}" ${m.id === defaultMem ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label for="fRecCat">Category</label>
+                <select id="fRecCat" class="select">
+                  ${['Lab','Visit','Discharge','Imaging'].map((c) => `<option ${existing?.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="fRecTitle">Report Title *</label><input id="fRecTitle" class="input" value="${esc(existing?.title || '')}" placeholder="e.g., Blood Test & HbA1c Panel" /></div>
+            <div class="btn-row-2">
+              <div class="field"><label for="fRecDate">Date *</label><input id="fRecDate" class="input" type="date" value="${esc(existing?.date || todayIso())}" /></div>
+              <div class="field"><label for="fRecProv">Hospital / Doctor</label><input id="fRecProv" class="input" value="${esc(existing?.provider || 'HAMS Hospital')}" /></div>
+            </div>
+            <div class="field"><label for="fRecNotes">Summary &amp; Key Findings</label><textarea id="fRecNotes" class="textarea" placeholder="Key lab findings, doctor instructions...">${esc(existing?.notes || '')}</textarea></div>
+            <div class="field"><label for="fRecFile">Attach PDF / Photo (Optional)</label><input id="fRecFile" class="input" type="file" accept=".pdf,image/*" /></div>
+            <div id="fRecErr" class="field-err hidden" style="margin-bottom:10px;"></div>
+            <div class="btn-row-2">
+              <button type="button" class="btn btn-secondary" id="saveRecDraftBtn">Save Draft</button>
+              <button type="submit" class="btn btn-primary">Publish Report</button>
+            </div>
+          </form>
+        `);
+        const collect = () => ({
+          member_id: document.getElementById('fRecMember').value,
+          category: document.getElementById('fRecCat').value,
+          title: document.getElementById('fRecTitle').value.trim(),
+          date: document.getElementById('fRecDate').value || todayIso(),
+          provider: document.getElementById('fRecProv').value.trim(),
+          notes: document.getElementById('fRecNotes').value.trim()
+        });
+        document.getElementById('saveRecDraftBtn').onclick = () => {
+          const p = collect();
+          const draft = { id: draftId || uid('drf'), kind: 'summary', member_id: p.member_id, title: p.title || 'Untitled Report', payload: p, updated_at: new Date().toISOString() };
+          state.data.drafts = [draft, ...state.data.drafts.filter((d) => d.id !== draft.id)];
+          if (state.backendOnline) api('/api/drafts', { method: 'POST', body: JSON.stringify({ kind: 'summary', member_id: p.member_id, title: draft.title, payload: p }) }).catch(() => {});
+          saveLocal(); closeModal(); renderAll(); toast('Report saved to Drafts');
+        };
+        document.getElementById('recForm').onsubmit = async (e) => {
+          e.preventDefault();
+          const p = collect();
+          const err = document.getElementById('fRecErr');
+          if (p.title.length < 2) { err.textContent = 'Enter a report title.'; err.classList.remove('hidden'); return; }
+          const fileInput = document.getElementById('fRecFile');
+          let rec = Object.assign({ id: uid('sum'), files: [] }, p);
+          if (state.backendOnline) { try { rec = await api('/api/summaries', { method: 'POST', body: JSON.stringify(p) }); } catch (_) {} }
+          if (fileInput.files && fileInput.files[0]) {
+            const f = fileInput.files[0];
+            if (state.backendOnline) {
+              try {
+                const fd = new FormData(); fd.append('owner_type', 'summary'); fd.append('owner_id', rec.id); fd.append('file', f);
+                const uploaded = await api('/api/files', { method: 'POST', body: fd });
+                rec.files = [uploaded];
+              } catch (_) { rec.files = [await saveLocalFile(f)]; }
+            } else { rec.files = [await saveLocalFile(f)]; }
+          }
+          state.data.summaries.unshift(rec);
+          if (draftId) state.data.drafts = state.data.drafts.filter((d) => d.id !== draftId);
+          saveLocal(); closeModal(); renderAll(); toast('Medical report published');
+        };
+      }
+
+      function openVitalForm() {
+        const defaultMem = state.memberId !== 'all' ? state.memberId : state.data.members[0]?.id || 'mem_me';
+        showModal('Log Health Vital', `
+          <form id="vitForm" novalidate>
+            <div class="btn-row-2">
+              <div class="field">
+                <label for="fVitMem">Family Member</label>
+                <select id="fVitMem" class="select">${state.data.members.map((m) => `<option value="${esc(m.id)}" ${m.id === defaultMem ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
+              </div>
+              <div class="field">
+                <label for="fVitType">Vital Metric</label>
+                <select id="fVitType" class="select">
+                  <option value="Blood Pressure|mmHg">Blood Pressure (mmHg)</option>
+                  <option value="Fasting Glucose|mg/dL">Fasting Glucose (mg/dL)</option>
+                  <option value="Oxygen SpO₂|%">Oxygen SpO₂ (%)</option>
+                  <option value="Heart Rate|bpm">Heart Rate (bpm)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="fVitVal">Reading *</label><input id="fVitVal" class="input" placeholder="e.g., 120/78 or 98" /></div>
+            <div id="fVitErr" class="field-err hidden" style="margin-bottom:10px;"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Save Vital Reading</button>
+          </form>
+        `);
+        document.getElementById('vitForm').onsubmit = async (e) => {
+          e.preventDefault();
+          const [label, unit] = document.getElementById('fVitType').value.split('|');
+          const val = document.getElementById('fVitVal').value.trim();
+          const err = document.getElementById('fVitErr');
+          if (!val || (label === 'Blood Pressure' && !/^\d{2,3}\/\d{2,3}$/.test(val)) || (label !== 'Blood Pressure' && isNaN(Number(val)))) {
+            err.textContent = label === 'Blood Pressure' ? 'Enter BP as systolic/diastolic (e.g., 120/78).' : 'Enter a valid numeric reading.';
+            err.classList.remove('hidden'); return;
+          }
+          const payload = { member_id: document.getElementById('fVitMem').value, label, value: val, unit, status: 'Normal', tone: 'good' };
+          let created = Object.assign({ id: uid('vit') }, payload);
+          if (state.backendOnline) { try { created = await api('/api/vitals', { method: 'POST', body: JSON.stringify(payload) }); } catch (_) {} }
+          state.data.vitals.unshift(created);
+          saveLocal(); closeModal(); renderAll(); toast(`${label} logged (${val} ${unit})`);
+        };
+      }
+
+      function openMemberForm(existing = null) {
+        showModal(existing ? `Edit ${existing.name}` : 'Add Family Member', `
+          <form id="memForm" novalidate>
+            <div class="btn-row-2">
+              <div class="field"><label for="fMemName">Full Name *</label><input id="fMemName" class="input" value="${esc(existing?.name || '')}" placeholder="e.g., Sami" /></div>
+              <div class="field"><label for="fMemRel">Relation</label><input id="fMemRel" class="input" value="${esc(existing?.relation || '')}" placeholder="Spouse, Mother, Father" /></div>
+            </div>
+            <div class="btn-row-2">
+              <div class="field">
+                <label for="fMemBg">Blood Group</label>
+                <select id="fMemBg" class="select">${Object.keys(BLOOD_COMPAT).map((b) => `<option ${existing?.blood_group === b ? 'selected' : ''}>${b}</option>`).join('')}</select>
+              </div>
+              <div class="field"><label for="fMemPhone">Phone</label><input id="fMemPhone" class="input" value="${esc(existing?.phone || '+977-')}" /></div>
+            </div>
+            <div class="field"><label for="fMemAllergies">Allergies (comma separated)</label><input id="fMemAllergies" class="input" value="${esc((existing?.allergies || []).join(', '))}" placeholder="Penicillin, Sulfa drugs" /></div>
+            <div class="btn-row-2">
+              <div class="field"><label for="fMemIceName">ICE Contact Name</label><input id="fMemIceName" class="input" value="${esc(existing?.emergency_contact_name || 'Asim Upadhyay')}" /></div>
+              <div class="field"><label for="fMemIcePhone">ICE Phone</label><input id="fMemIcePhone" class="input" value="${esc(existing?.emergency_contact_phone || '+977-9801000001')}" /></div>
+            </div>
+            <div id="fMemErr" class="field-err hidden" style="margin-bottom:10px;"></div>
+            <div class="btn-row-2">
+              ${existing ? `<button type="button" class="btn btn-danger-soft" id="delMemBtn">Delete Member</button>` : `<button type="button" class="btn btn-secondary" onclick="document.getElementById('modalCloseBtn').click()">Cancel</button>`}
+              <button type="submit" class="btn btn-primary">${existing ? 'Update Member' : 'Add Member'}</button>
+            </div>
+          </form>
+        `);
+        if (existing) {
+          document.getElementById('delMemBtn').onclick = () => {
+            if (state.data.members.length <= 1) { toast('Keep at least one family member'); return; }
+            state.data.members = state.data.members.filter((m) => m.id !== existing.id);
+            if (state.memberId === existing.id) state.memberId = 'all';
+            if (state.backendOnline) api(`/api/members/${existing.id}`, { method: 'DELETE' }).catch(() => {});
+            saveLocal(); closeModal(); renderAll(); toast('Member removed');
+          };
+        }
+        document.getElementById('memForm').onsubmit = async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('fMemName').value.trim();
+          const err = document.getElementById('fMemErr');
+          if (name.length < 2) { err.textContent = 'Enter a name (at least 2 characters).'; err.classList.remove('hidden'); return; }
+          const p = {
+            name,
+            relation: document.getElementById('fMemRel').value.trim() || 'Family',
+            blood_group: document.getElementById('fMemBg').value,
+            phone: document.getElementById('fMemPhone').value.trim(),
+            allergies: document.getElementById('fMemAllergies').value.split(',').map((s) => s.trim()).filter(Boolean),
+            emergency_contact_name: document.getElementById('fMemIceName').value.trim(),
+            emergency_contact_phone: document.getElementById('fMemIcePhone').value.trim()
+          };
+          if (existing) {
+            Object.assign(existing, p);
+            if (state.backendOnline) api(`/api/members/${existing.id}`, { method: 'PUT', body: JSON.stringify(p) }).catch(() => {});
+          } else {
+            let created = Object.assign({ id: uid('mem'), color_idx: state.data.members.length % 5 }, p);
+            if (state.backendOnline) { try { created = await api('/api/members', { method: 'POST', body: JSON.stringify(p) }); } catch (_) {} }
+            state.data.members.push(created);
+          }
+          saveLocal(); closeModal(); renderAll(); toast(`${name} saved`);
+        };
+      }
+
+      function openCaregiverDraft(rxId, slot, customKind = 'missed_dose') {
+        const rx = state.data.prescriptions.find((r) => r.id === rxId);
+        const mem = rx ? memberById(rx.member_id) : (state.memberId !== 'all' ? memberById(state.memberId) : state.data.members[0]);
+        let tone = customKind === 'blood_request' ? 'urgent' : 'gentle';
+        let lang = state.lang;
+
+        const buildText = () => {
+          if (customKind === 'blood_request') {
+            const bg = state.bloodGroup;
+            const bc = BLOOD_COMPAT[bg] || BLOOD_COMPAT['O+'];
+            return lang === 'ne'
+              ? `तत्काल रक्त अनुरोध (${bg}): ${mem?.name || 'परिवार सदस्य'} को लागि ${bg} रगत आवश्यक परेको छ। मिल्ने दाता: ${bc.receive.join(', ')}। रेडक्रस ब्लड बैंक: +977-1-4288485, HAMS अस्पताल: ${HAMS.er}।`
+              : `URGENT BLOOD REQUEST (${bg}): Needed for ${mem?.name || 'family member'} in Kathmandu. Compatible donors: ${bc.receive.join(', ')}. Red Cross Blood Bank: +977-1-4288485 · HAMS Hospital: ${HAMS.er}.`;
+          }
+          const med = rx ? `${rx.name} ${rx.dosage}` : 'scheduled medicine';
+          const so = SLOTS.find((s) => s.id === slot) || SLOTS[0];
+          if (lang === 'ne') {
+            if (tone === 'sos') return `तत्काल ध्यान दिनुहोस्: ${mem?.name || ''} को ${so.ne} (${so.time}) को ${med} छुटेको छ। कृपया तुरुन्तै सम्पर्क गर्नुहोस्। HAMS ER: ${HAMS.er}`;
+            if (tone === 'urgent') return `नमस्ते ${mem?.name || ''}, कृपया ${so.ne} (${so.time}) को ${med} तुरुन्तै खानुहोला र Health App मा अपडेट गर्नुहोला।`;
+            return `नमस्ते ${mem?.name || ''}, आज ${so.ne} (${so.time}) को ${med} खाने समय भयो। खाएपछि Health App मा चिन्ह लगाउनुहोला।`;
+          }
+          if (tone === 'sos') return `URGENT CAREGIVER ALERT: ${mem?.name || ''} missed ${so.en} (${so.time}) dose of ${med}. Please check in immediately. HAMS ER: ${HAMS.er}.`;
+          if (tone === 'urgent') return `Hi ${mem?.name || ''}, important reminder to take your ${so.en} (${so.time}) ${med} right away and mark it taken in Health App.`;
+          return `Hi ${mem?.name || ''}, gentle reminder to take your ${so.en} (${so.time}) ${med}. Please mark it taken in Health App once done.`;
+        };
+
+        showModal(customKind === 'blood_request' ? `Request ${state.bloodGroup} Blood Draft` : `Auto-Draft Reminder · ${mem?.name || ''}`, `
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div class="seg-tabs">
+              <button type="button" class="seg-btn active" data-tone="gentle">Gentle</button>
+              <button type="button" class="seg-btn" data-tone="urgent">Urgent</button>
+              <button type="button" class="seg-btn" data-tone="sos">SOS</button>
+            </div>
+            <div class="seg-tabs">
+              <button type="button" class="seg-btn ${lang === 'en' ? 'active' : ''}" data-mlang="en">English</button>
+              <button type="button" class="seg-btn ${lang === 'ne' ? 'active' : ''}" data-mlang="ne">नेपाली</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="draftMsgArea">Generated Message (${esc(mem?.phone || '+977')})</label>
+            <textarea id="draftMsgArea" class="textarea">${esc(buildText())}</textarea>
+          </div>
+          <div class="btn-row-2" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-sm btn-primary" id="draftSendWa">Send WhatsApp</button>
+            <button type="button" class="btn btn-sm btn-secondary" id="draftSendSms">Send SMS</button>
+          </div>
+          <div class="btn-row-2">
+            <button type="button" class="btn btn-sm btn-secondary" id="draftCopyBtn">Copy Text</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="draftSaveBtn">Save to Drafts</button>
+          </div>
+        `);
+
+        const refresh = () => { document.getElementById('draftMsgArea').value = buildText(); };
+        document.querySelectorAll('[data-tone]').forEach((b) => {
+          b.onclick = () => { tone = b.dataset.tone; document.querySelectorAll('[data-tone]').forEach((x) => x.classList.toggle('active', x === b)); refresh(); };
+        });
+        document.querySelectorAll('[data-mlang]').forEach((b) => {
+          b.onclick = () => { lang = b.dataset.mlang; document.querySelectorAll('[data-mlang]').forEach((x) => x.classList.toggle('active', x === b)); refresh(); };
+        });
+        const cleanPhone = (mem?.phone || '+9779801000001').replace(/[^\d+]/g, '');
+        const logComm = (channel) => {
+          const msg = document.getElementById('draftMsgArea').value.trim();
+          state.data.communications.unshift({ id: uid('comm'), member_name: mem?.name || '', channel, tone, lang, message: msg, created_at: new Date().toISOString() });
+          if (state.backendOnline && mem) {
+            api('/api/communications', { method: 'POST', body: JSON.stringify({ member_id: mem.id, channel, tone, lang, subject: 'Caregiver Reminder', message: msg, status: 'sent' }) }).catch(() => {});
+          }
+          saveLocal();
+        };
+        document.getElementById('draftSendWa').onclick = () => {
+          const msg = document.getElementById('draftMsgArea').value.trim();
+          logComm('whatsapp');
+          window.open(`https://wa.me/${cleanPhone.replace(/^\+/, '')}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+          toast('Logged & opened WhatsApp');
+        };
+        document.getElementById('draftSendSms').onclick = () => {
+          const msg = document.getElementById('draftMsgArea').value.trim();
+          logComm('sms');
+          toast(`SMS prepared for ${cleanPhone}`);
+          try { window.location.href = `sms:${cleanPhone}?body=${encodeURIComponent(msg)}`; } catch (_) {}
+        };
+        document.getElementById('draftCopyBtn').onclick = () => {
+          const msg = document.getElementById('draftMsgArea').value;
+          if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+          toast('Message copied to clipboard');
+        };
+        document.getElementById('draftSaveBtn').onclick = () => {
+          const msg = document.getElementById('draftMsgArea').value.trim();
+          const d = { id: uid('drf'), kind: customKind === 'blood_request' ? 'sos' : 'message', member_id: mem?.id || null, title: `${mem?.name || 'Family'} · ${customKind === 'blood_request' ? state.bloodGroup + ' Blood' : 'Reminder'}`, payload: { message: msg, tone, lang }, updated_at: new Date().toISOString() };
+          state.data.drafts.unshift(d);
+          if (state.backendOnline) api('/api/drafts', { method: 'POST', body: JSON.stringify({ kind: d.kind, member_id: d.member_id, title: d.title, payload: d.payload }) }).catch(() => {});
+          saveLocal(); closeModal(); renderAll(); toast('Message saved to Drafts');
+        };
+      }
+
+      function openDraftsModal() {
+        showModal(`Saved Drafts (${state.data.drafts.length})`, state.data.drafts.length ? `
+          <div class="list-stack">
+            ${state.data.drafts.map((d) => `
+              <div class="dose-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <div><div style="font-weight:700;">${esc(d.title || 'Untitled Draft')}</div><div style="font-size:11.5px;color:var(--muted);">${esc(d.kind)} · ${esc(memberById(d.member_id)?.name || 'Family')}</div></div>
+                  <span class="pill pill-warn">${esc(d.kind)}</span>
+                </div>
+                ${d.payload?.message ? `<div style="font-size:12.5px;color:var(--ink-2);background:var(--surface-2);padding:8px 10px;border-radius:8px;">${esc(d.payload.message)}</div>` : ''}
+                <div class="btn-row-2">
+                  <button type="button" class="btn btn-sm btn-primary" data-resume-draft="${esc(d.id)}">${d.kind === 'prescription' || d.kind === 'summary' ? 'Resume' : 'Copy Text'}</button>
+                  <button type="button" class="btn btn-sm btn-danger-soft" data-del-draft="${esc(d.id)}">Delete</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div style="text-align:center;padding:24px;color:var(--muted);">No saved drafts right now.</div>`);
+        document.querySelectorAll('[data-resume-draft]').forEach((b) => {
+          b.onclick = () => {
+            const d = state.data.drafts.find((x) => x.id === b.dataset.resumeDraft);
+            if (!d) return;
+            if (d.kind === 'prescription') openMedForm(d.payload, d.id);
+            else if (d.kind === 'summary') openRecordForm(d.payload, d.id);
+            else { if (navigator.clipboard) navigator.clipboard.writeText(d.payload?.message || '').catch(() => {}); toast('Draft copied'); }
+          };
+        });
+        document.querySelectorAll('[data-del-draft]').forEach((b) => {
+          b.onclick = () => {
+            state.data.drafts = state.data.drafts.filter((x) => x.id !== b.dataset.delDraft);
+            if (state.backendOnline) api(`/api/drafts/${b.dataset.delDraft}`, { method: 'DELETE' }).catch(() => {});
+            saveLocal(); renderAll(); openDraftsModal();
+          };
+        });
+      }
+
+      function openAlertsModal() {
+        showModal(`Alerts & Notifications (${state.data.alerts.filter((a) => !a.read).length} unread)`, `
+          <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+            <button type="button" class="btn btn-sm btn-secondary" id="markAllReadBtn">Mark All Read</button>
+          </div>
+          <div class="list-stack">
+            ${state.data.alerts.length ? state.data.alerts.map((a) => `
+              <div class="dose-row" style="flex-direction:column;align-items:stretch;gap:4px;opacity:${a.read ? 0.65 : 1};">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong style="font-size:13.5px;">${esc(a.title)}</strong>
+                  <span class="pill ${a.severity === 'high' || a.severity === 'critical' ? 'pill-danger' : 'pill-info'}">${a.read ? 'Read' : 'New'}</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--ink-2);">${esc(a.message)}</div>
+              </div>
+            `).join('') : `<div style="text-align:center;padding:24px;color:var(--muted);">You're all caught up.</div>`}
+          </div>
+        `);
+        document.getElementById('markAllReadBtn').onclick = () => {
+          state.data.alerts.forEach((a) => { a.read = true; });
+          if (state.backendOnline) api('/api/alerts/read-all', { method: 'POST' }).catch(() => {});
+          saveLocal(); renderAll(); openAlertsModal(); toast('All alerts marked read');
+        };
+      }
+
+      function openDialModal(name, number, detail) {
+        const clean = number.replace(/[^\d+]/g, '');
+        showModal('Quick Dial & Dispatch', `
+          <div style="padding:14px;border-radius:14px;background:var(--danger-soft);margin-bottom:14px;">
+            <div style="font-weight:800;font-size:16px;color:var(--danger);">${esc(name)}</div>
+            <div class="num" style="font-size:22px;font-weight:800;margin:4px 0;">${esc(number)}</div>
+            <div style="font-size:12.5px;color:var(--ink-2);">${esc(detail || 'Nepal 24/7 Emergency Contact')}</div>
+          </div>
+          <div class="btn-row-2">
+            <a class="btn btn-danger" href="tel:${esc(clean)}" id="nativeDialLink">Call Now</a>
+            <button type="button" class="btn btn-secondary" id="copyNumBtn">Copy Number</button>
+          </div>
+        `);
+        document.getElementById('copyNumBtn').onclick = () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(number).catch(() => {});
+          toast(`Copied ${number}`);
+        };
+        document.getElementById('nativeDialLink').onclick = () => toast(`Dialing ${number}...`);
+      }
+
+      function openMapModal(name, lat, lng, addr) {
+        const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
+        showModal(`Hospital Location · ${name}`, `
+          <div style="padding:14px;border-radius:14px;background:var(--surface-2);margin-bottom:14px;">
+            <div style="font-weight:800;font-size:15px;">${esc(name)}</div>
+            <div style="font-size:12.5px;color:var(--muted);margin:3px 0;">${esc(addr)}</div>
+            <div class="num" style="font-size:12px;font-weight:700;color:var(--brand);">GPS: ${lat}, ${lng}</div>
+          </div>
+          <div class="btn-row-2">
+            <a class="btn btn-primary" href="${mapsUrl}" target="_blank" rel="noopener">Open Google Maps</a>
+            <button type="button" class="btn btn-secondary" id="copyCoordsBtn">Copy GPS Link</button>
+          </div>
+        `);
+        document.getElementById('copyCoordsBtn').onclick = () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(mapsUrl).catch(() => {});
+          toast('GPS map link copied');
+        };
+      }
+
+      function openDoctorBrief(memberId) {
+        const m = memberById(memberId);
+        if (!m) return;
+        const meds = state.data.prescriptions.filter((r) => r.member_id === m.id && r.active !== false);
+        const recs = state.data.summaries.filter((s) => s.member_id === m.id);
+        const vits = state.data.vitals.filter((v) => v.member_id === m.id);
+        const briefText = [
+          `MEDICAL ID & DOCTOR BRIEF — ${m.name} (${m.relation})`,
+          `Blood Group: ${m.blood_group || 'Unknown'} | Phone: ${m.phone || 'N/A'}`,
+          `Allergies: ${(m.allergies || []).join(', ') || 'None documented'}`,
+          `ICE Contact: ${m.emergency_contact_name || 'N/A'} (${m.emergency_contact_phone || 'N/A'})`,
+          `Active Medicines: ${meds.map((r) => `${r.name} ${r.dosage} [${(r.slots || []).join('/')}]`).join('; ') || 'None'}`,
+          `Latest Vitals: ${vits.map((v) => `${v.label}: ${v.value} ${v.unit}`).join('; ') || 'None'}`
+        ].join('\n');
+
+        showModal(`${m.name} · Doctor Visit Brief`, `
+          <div style="padding:14px;border-radius:14px;background:var(--surface-2);margin-bottom:14px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${esc(m.name)} (${esc(m.relation)})</strong>
+              <span class="pill pill-danger num">Blood ${esc(m.blood_group || '—')}</span>
+            </div>
+            <div style="font-size:12.5px;"><strong>Allergies:</strong> ${esc((m.allergies || []).join(', ') || 'None documented')}</div>
+            <div style="font-size:12.5px;"><strong>ICE Contact:</strong> ${esc(m.emergency_contact_name || 'Not set')} · <span class="num">${esc(m.emergency_contact_phone || '')}</span></div>
+            <div style="font-size:12.5px;"><strong>Active Medicines (${meds.length}):</strong> ${esc(meds.map((r) => `${r.name} ${r.dosage}`).join(', ') || 'None')}</div>
+            <div style="font-size:12.5px;"><strong>Recent Reports (${recs.length}):</strong> ${esc(recs.slice(0, 2).map((s) => `${s.title} (${s.date})`).join(', ') || 'None')}</div>
+          </div>
+          <div class="btn-row-2">
+            <button type="button" class="btn btn-primary" id="copyBriefBtn">Copy Clinical Brief</button>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button>
+          </div>
+        `);
+        document.getElementById('copyBriefBtn').onclick = () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(briefText).catch(() => {});
+          toast('Doctor Visit Brief copied');
+        };
+      }
+
+      function openAccountModal() {
+        const u = state.session || { name: 'Asim Upadhyay', phone: '+9779801000001' };
+        showModal('Edit Account', `
+          <form id="accForm" novalidate>
+            <div class="field"><label for="fAccName">Full Name *</label><input id="fAccName" class="input" value="${esc(u.name)}" /></div>
+            <div class="field"><label for="fAccPhone">Phone Number *</label><input id="fAccPhone" class="input" value="${esc(u.phone)}" /></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Save Account</button>
+          </form>
+        `);
+        document.getElementById('accForm').onsubmit = (e) => {
+          e.preventDefault();
+          const n = document.getElementById('fAccName').value.trim();
+          const ph = document.getElementById('fAccPhone').value.trim();
+          if (n.length < 2) { toast('Enter a valid name'); return; }
+          state.session = { name: n, phone: ph || u.phone };
+          saveLocal(); closeModal(); renderAll(); toast('Account updated');
+        };
+      }
+
+      /* =======================================================================
+         LIVE INTERACTIVE SPOTLIGHT TOUR ENGINE
+         ======================================================================= */
+      function startTour(step = 0) {
+        closeModal();
+        state.tourStep = step;
+        document.getElementById('tourRoot').classList.remove('hidden');
+        renderTourStep();
+      }
+      function endTour() {
+        state.tourStep = -1;
+        state.tourSeen = true;
+        saveLocal();
+        document.getElementById('tourRoot').classList.add('hidden');
+      }
+      function renderTourStep() {
+        const steps = t('tourSteps');
+        if (state.tourStep < 0 || state.tourStep >= steps.length) { endTour(); return; }
+        const step = steps[state.tourStep];
+        if (state.tab !== step.tab) {
+          state.tab = step.tab;
+          renderAll();
+        }
+
+        requestAnimationFrame(() => {
+          const target = document.querySelector(step.target) || document.getElementById('mainView');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+          setTimeout(() => {
+            const spot = document.getElementById('tourSpotlight');
+            const card = document.getElementById('tourCard');
+            const rect = target ? target.getBoundingClientRect() : { top: 80, left: 16, width: window.innerWidth - 32, height: 140 };
+            const pad = 6;
+            const sTop = Math.max(8, rect.top - pad);
+            const sLeft = Math.max(8, rect.left - pad);
+            const sWidth = Math.min(window.innerWidth - 16, rect.width + pad * 2);
+            const sHeight = Math.min(window.innerHeight - 16, rect.height + pad * 2);
+
+            spot.style.top = `${sTop}px`;
+            spot.style.left = `${sLeft}px`;
+            spot.style.width = `${sWidth}px`;
+            spot.style.height = `${sHeight}px`;
+
+            const isLast = state.tourStep === steps.length - 1;
+            card.innerHTML = `
+              <div class="tour-progress">
+                ${steps.map((_, idx) => `<button type="button" class="tour-seg ${idx < state.tourStep ? 'done' : idx === state.tourStep ? 'active' : ''}" data-tour-goto="${idx}" aria-label="Step ${idx + 1}"></button>`).join('')}
+              </div>
+              <div class="tour-head">
+                <span class="tour-step-pill num">Step ${state.tourStep + 1} / ${steps.length}</span>
+                <button type="button" id="tourSkipBtn" style="border:0;background:none;font-size:12px;font-weight:600;color:var(--muted);">${esc(t('skip'))}</button>
+              </div>
+              <div class="tour-title">${esc(step.title)}</div>
+              <p class="tour-body">${esc(step.body)}</p>
+              <div class="tour-tip"><span>💡</span><span>${esc(step.tip)}</span></div>
+              <div class="btn-row-2">
+                <button type="button" class="btn btn-sm btn-secondary" id="tourBackBtn" ${state.tourStep === 0 ? 'disabled style="opacity:0.45;"' : ''}>${esc(t('back'))}</button>
+                <button type="button" class="btn btn-sm btn-primary" id="tourNextBtn">${esc(isLast ? t('finish') : t('next'))}</button>
+              </div>
+            `;
+
+            // Smart positioning: below spotlight if space, else above, always clamped within viewport
+            const cardH = card.offsetHeight || 240;
+            const cardW = card.offsetWidth || 350;
+            let cTop = sTop + sHeight + 14;
+            if (cTop + cardH > window.innerHeight - 14) {
+              cTop = Math.max(14, sTop - cardH - 14);
+            }
+            if (cTop + cardH > window.innerHeight - 14) {
+              cTop = Math.max(14, window.innerHeight - cardH - 14);
+            }
+            const cLeft = Math.max(12, Math.min(window.innerWidth - cardW - 12, sLeft + (sWidth - cardW) / 2));
+            card.style.top = `${cTop}px`;
+            card.style.left = `${cLeft}px`;
+
+            document.getElementById('tourSkipBtn').onclick = endTour;
+            document.getElementById('tourBackBtn').onclick = () => { if (state.tourStep > 0) { state.tourStep--; renderTourStep(); } };
+            document.getElementById('tourNextBtn').onclick = () => { if (isLast) endTour(); else { state.tourStep++; renderTourStep(); } };
+            card.querySelectorAll('[data-tour-goto]').forEach((b) => {
+              b.onclick = () => { state.tourStep = Number(b.dataset.tourGoto); renderTourStep(); };
+            });
+          }, 160);
+        });
+      }
+
+      /* =======================================================================
+         MAIN RENDER & EVENT DELEGATION
+         ======================================================================= */
+      function renderAll() {
+        const authed = Boolean(state.session && state.session.name);
+        document.getElementById('authGate').classList.toggle('hidden', authed);
+        document.getElementById('appShell').classList.toggle('hidden', !authed);
+        if (!authed) return;
+
+        renderChrome();
+        const view = document.getElementById('mainView');
+        if (state.tab === 'dashboard') view.innerHTML = renderDashboard();
+        else if (state.tab === 'meds') view.innerHTML = renderMeds();
+        else if (state.tab === 'emergency') view.innerHTML = renderEmergency();
+        else if (state.tab === 'records') view.innerHTML = renderRecords();
+        else if (state.tab === 'family') view.innerHTML = renderFamily();
+        bindDynamicEvents();
+      }
+
+      function toggleDose(rxId, slot) {
+        const today = todayIso();
+        const idx = state.data.dose_logs.findIndex((l) => l.date === today && l.prescription_id === rxId && l.slot === slot);
+        if (idx >= 0) {
+          state.data.dose_logs.splice(idx, 1);
+          toast('Dose marked pending');
+        } else {
+          state.data.dose_logs.push({ date: today, prescription_id: rxId, slot, taken_at: new Date().toISOString() });
+          toast('Dose marked taken ✓');
+        }
+        if (state.backendOnline) api('/api/doses/toggle', { method: 'POST', body: JSON.stringify({ date: today, prescription_id: rxId, slot }) }).catch(() => {});
+        saveLocal(); renderAll();
+      }
+
+      function bindDynamicEvents() {
+        document.querySelectorAll('[data-pick-member]').forEach((b) => {
+          b.onclick = () => { state.memberId = b.dataset.pickMember; renderAll(); };
+        });
+        document.querySelectorAll('[data-jump]').forEach((b) => {
+          b.onclick = () => { state.tab = b.dataset.jump; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        });
+        document.querySelectorAll('[data-open]').forEach((b) => {
+          b.onclick = () => {
+            const k = b.dataset.open;
+            if (k === 'med-form') openMedForm();
+            else if (k === 'record-form') openRecordForm();
+            else if (k === 'vital-form') openVitalForm();
+            else if (k === 'member-form') openMemberForm();
+            else if (k === 'alerts') openAlertsModal();
+            else if (k === 'caregiver-first') {
+              const p = getTodaySchedule().find((s) => !s.taken);
+              if (p) openCaregiverDraft(p.rx.id, p.slot);
+            }
+          };
+        });
+        document.querySelectorAll('[data-toggle-dose]').forEach((b) => {
+          b.onclick = () => { const [rxId, slot] = b.dataset.toggleDose.split('|'); toggleDose(rxId, slot); };
+        });
+        document.querySelectorAll('[data-remind]').forEach((b) => {
+          b.onclick = () => { const [rxId, slot] = b.dataset.remind.split('|'); openCaregiverDraft(rxId, slot); };
+        });
+        document.querySelectorAll('[data-refill]').forEach((b) => {
+          b.onclick = () => {
+            const rx = state.data.prescriptions.find((r) => r.id === b.dataset.refill);
+            if (!rx) return;
+            rx.supply_days = (rx.supply_days ?? 0) + 30;
+            if (state.backendOnline) api(`/api/prescriptions/${rx.id}/refill`, { method: 'POST', body: JSON.stringify({ days_added: 30 }) }).catch(() => {});
+            saveLocal(); renderAll(); toast(`${rx.name} refilled (+30 days)`);
+          };
+        });
+        document.querySelectorAll('[data-med-slot]').forEach((b) => {
+          b.onclick = () => { state.medSlot = b.dataset.medSlot; renderAll(); };
+        });
+        document.querySelectorAll('[data-edit-med]').forEach((b) => {
+          b.onclick = () => openMedForm(state.data.prescriptions.find((r) => r.id === b.dataset.editMed));
+        });
+        document.querySelectorAll('[data-del-med]').forEach((b) => {
+          b.onclick = () => {
+            state.data.prescriptions = state.data.prescriptions.filter((r) => r.id !== b.dataset.delMed);
+            if (state.backendOnline) api(`/api/prescriptions/${b.dataset.delMed}`, { method: 'DELETE' }).catch(() => {});
+            saveLocal(); renderAll(); toast('Prescription removed');
+          };
+        });
+        document.querySelectorAll('[data-dial]').forEach((b) => {
+          b.onclick = () => { const [n, num, d] = b.dataset.dial.split('|'); openDialModal(n, num, d); };
+        });
+        document.querySelectorAll('[data-map]').forEach((b) => {
+          b.onclick = () => { const [n, lat, lng, addr] = b.dataset.map.split('|'); openMapModal(n, lat, lng, addr); };
+        });
+        document.querySelectorAll('[data-blood]').forEach((b) => {
+          b.onclick = () => { state.bloodGroup = b.dataset.blood; renderAll(); };
+        });
+        const bloodDraft = document.getElementById('bloodDraftBtn');
+        if (bloodDraft) bloodDraft.onclick = () => openCaregiverDraft(null, 'morning', 'blood_request');
+
+        const syncGps = document.getElementById('syncGpsBtn');
+        if (syncGps) syncGps.onclick = () => {
+          const finish = (lat, lng, landmark) => {
+            state.data.ambulance.lat = lat; state.data.ambulance.lng = lng; state.data.ambulance.landmark = landmark; state.data.ambulance.synced = true;
+            saveLocal(); renderAll(); toast('Live GPS synced for dispatch');
+          };
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              (pos) => finish(pos.coords.latitude, pos.coords.longitude, 'Current GPS Location, Kathmandu'),
+              () => finish(27.7285, 85.3444, 'Dhumbarahi / HAMS Zone, Kathmandu'),
+              { timeout: 2500 }
+            );
+          } else finish(27.7285, 85.3444, 'Dhumbarahi / HAMS Zone, Kathmandu');
+        };
+        const dispBtn = document.getElementById('dispatchAmbBtn');
+        if (dispBtn) dispBtn.onclick = () => {
+          state.data.ambulance.status = 'dispatched'; state.data.ambulance.eta = 9;
+          state.data.alerts.unshift({ id: uid('al'), category: 'ambulance', severity: 'critical', title: 'Ambulance Dispatched (ETA 9m)', message: `Location shared: ${state.data.ambulance.landmark}`, read: false, created_at: new Date().toISOString() });
+          saveLocal(); renderAll(); toast('Ambulance dispatched · ETA 9 min');
+        };
+        const advBtn = document.getElementById('advanceAmbBtn');
+        if (advBtn) advBtn.onclick = () => {
+          const a = state.data.ambulance;
+          if (a.status === 'dispatched') { a.status = 'en_route'; a.eta = 4; toast('Ambulance En Route · ETA 4 min'); }
+          else if (a.status === 'en_route') { a.status = 'arrived'; a.eta = 0; toast('Ambulance Arrived'); }
+          else { a.status = 'idle'; a.eta = 0; toast('Dispatch tracker reset'); }
+          saveLocal(); renderAll();
+        };
+        const cancelAmb = document.getElementById('cancelAmbBtn');
+        if (cancelAmb) cancelAmb.onclick = () => { state.data.ambulance.status = 'idle'; state.data.ambulance.eta = 0; saveLocal(); renderAll(); toast('Dispatch cancelled'); };
+
+        const recSearch = document.getElementById('recSearchInput');
+        if (recSearch) recSearch.oninput = (e) => { state.recQuery = e.target.value; renderAll(); const el = document.getElementById('recSearchInput'); if (el) { el.focus(); el.selectionStart = el.selectionEnd = el.value.length; } };
+        document.querySelectorAll('[data-rec-cat]').forEach((b) => { b.onclick = () => { state.recCat = b.dataset.recCat; renderAll(); }; });
+        document.querySelectorAll('[data-del-rec]').forEach((b) => {
+          b.onclick = () => {
+            state.data.summaries = state.data.summaries.filter((s) => s.id !== b.dataset.delRec);
+            if (state.backendOnline) api(`/api/summaries/${b.dataset.delRec}`, { method: 'DELETE' }).catch(() => {});
+            saveLocal(); renderAll(); toast('Report deleted');
+          };
+        });
+        document.querySelectorAll('[data-open-file]').forEach((b) => {
+          b.onclick = () => {
+            const [sid, fid] = b.dataset.openFile.split('|');
+            const s = state.data.summaries.find((x) => x.id === sid);
+            const f = s && (s.files || []).find((x) => x.id === fid);
+            if (f) openStoredFile(f);
+          };
+        });
+
+        document.querySelectorAll('[data-doctor-brief]').forEach((b) => { b.onclick = () => openDoctorBrief(b.dataset.doctorBrief); });
+        document.querySelectorAll('[data-edit-member]').forEach((b) => { b.onclick = () => openMemberForm(memberById(b.dataset.editMember)); });
+        const editAcc = document.getElementById('editAccountBtn'); if (editAcc) editAcc.onclick = openAccountModal;
+        const signOut = document.getElementById('signOutBtn'); if (signOut) signOut.onclick = () => { state.session = null; saveLocal(); renderAll(); toast('Signed out'); };
+        const famTheme = document.getElementById('famThemeBtn'); if (famTheme) famTheme.onclick = toggleTheme;
+        const famLang = document.getElementById('famLangBtn'); if (famLang) famLang.onclick = toggleLang;
+        const famTour = document.getElementById('famTourBtn'); if (famTour) famTour.onclick = () => startTour(0);
+        const famDrafts = document.getElementById('famDraftsBtn'); if (famDrafts) famDrafts.onclick = openDraftsModal;
+        const expBtn = document.getElementById('exportJsonBtn'); if (expBtn) expBtn.onclick = () => {
+          const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = url; a.download = `health_app_backup_${todayIso()}.json`; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          toast('Backup JSON downloaded');
+        };
+      }
+
+      /* =======================================================================
+         STATIC CONTROLS & BOOTSTRAP
+         ======================================================================= */
+      function wireStatic() {
+        const sel = document.getElementById('authCountry');
+        sel.innerHTML = COUNTRIES.map((c) => `<option value="${c.code}">${c.label}</option>`).join('');
+
+        document.getElementById('authThemeBtn').onclick = toggleTheme;
+        document.getElementById('hdrThemeBtn').onclick = toggleTheme;
+        document.getElementById('sideThemeBtn').onclick = toggleTheme;
+        document.getElementById('authLangBtn').onclick = toggleLang;
+        document.getElementById('hdrLangBtn').onclick = toggleLang;
+        document.getElementById('sideLangBtn').onclick = toggleLang;
+
+        document.getElementById('googleFallbackBtn').onclick = () => {
+          document.getElementById('googleNote').classList.remove('hidden');
+        };
+        document.getElementById('quickEnterBtn').onclick = async () => {
+          state.session = { name: 'Asim Upadhyay', phone: '+9779801000001' };
+          if (state.backendOnline) api('/api/auth/login', { method: 'POST', body: JSON.stringify({ name: 'Asim Upadhyay', phone: '+9779801000001', country_code: '+977', auth_provider: 'phone', lang: state.lang }) }).catch(() => {});
+          saveLocal(); renderAll();
+          if (!state.tourSeen) startTour(0);
+          toast('Welcome, Asim Upadhyay!');
+        };
+
+        document.getElementById('authForm').onsubmit = async (e) => {
+          e.preventDefault();
+          const name = document.getElementById('authName').value.trim();
+          const code = document.getElementById('authCountry').value;
+          const digits = document.getElementById('authPhone').value.replace(/\D/g, '');
+          const country = COUNTRIES.find((c) => c.code === code) || COUNTRIES[0];
+          const eName = document.getElementById('errAuthName');
+          const ePhone = document.getElementById('errAuthPhone');
+          eName.classList.add('hidden'); ePhone.classList.add('hidden');
+          let ok = true;
+          if (name.length < 2 || /\d/.test(name)) { eName.textContent = 'Enter a valid full name (letters only, at least 2 characters).'; eName.classList.remove('hidden'); ok = false; }
+          if (digits.length < country.min || digits.length > country.max) { ePhone.textContent = `Enter a valid ${country.min}-digit ${country.name} phone number.`; ePhone.classList.remove('hidden'); ok = false; }
+          if (!ok) return;
+          const fullPhone = `${code}${digits}`;
+          state.session = { name, phone: fullPhone };
+          if (state.backendOnline) api('/api/auth/login', { method: 'POST', body: JSON.stringify({ name, phone: fullPhone, country_code: code, auth_provider: 'phone', lang: state.lang }) }).catch(() => {});
+          saveLocal(); renderAll();
+          if (!state.tourSeen) startTour(0);
+          toast(`Welcome, ${name}!`);
+        };
+
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.onclick = () => { state.tab = btn.dataset.tab; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        });
+        document.getElementById('hdrAlertsBtn').onclick = openAlertsModal;
+        document.getElementById('sideAlertsBtn').onclick = openAlertsModal;
+        document.getElementById('hdrDraftsBtn').onclick = openDraftsModal;
+        document.getElementById('sideDraftsBtn').onclick = openDraftsModal;
+        document.getElementById('hdrTourBtn').onclick = () => startTour(0);
+        document.getElementById('sideTourBtn').onclick = () => startTour(0);
+        document.getElementById('hdrPrimaryCta').onclick = () => {
+          if (state.tab === 'emergency') openDialModal('Nepal National Ambulance', '102', '24/7 Emergency Dispatch');
+          else if (state.tab === 'records') openRecordForm();
+          else if (state.tab === 'family') openMemberForm();
+          else openMedForm();
+        };
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { closeModal(); if (state.tourStep >= 0) endTour(); }
+          if (state.tourStep >= 0) {
+            if (e.key === 'ArrowRight') { const steps = t('tourSteps'); if (state.tourStep < steps.length - 1) { state.tourStep++; renderTourStep(); } else endTour(); }
+            if (e.key === 'ArrowLeft' && state.tourStep > 0) { state.tourStep--; renderTourStep(); }
+          }
+        });
+        window.addEventListener('resize', () => { if (state.tourStep >= 0) renderTourStep(); });
+      }
+
+      async function boot() {
+        loadLocal();
+        applyTheme();
+        wireStatic();
+
+        // Seamless in-place PWA auto-update (no uninstall/reinstall ever needed)
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+          let hadCtrl = Boolean(navigator.serviceWorker.controller);
+          let refreshing = false;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!hadCtrl) { hadCtrl = true; return; }
+            if (refreshing) return;
+            refreshing = true;
+            window.location.reload();
+          });
+          navigator.serviceWorker.register('sw.js').then((reg) => {
+            reg.update().catch(() => {});
+            document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+          }).catch(() => {});
+        }
+
+        await trySyncBackend();
+        // Default directly into Asim Upadhyay's dashboard on first visit for zero-friction preview (can Sign Out anytime from Family tab)
+        if (!state.session) {
+          state.session = { name: 'Asim Upadhyay', phone: '+9779801000001' };
+          saveLocal();
+        }
+        renderAll();
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

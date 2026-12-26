@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Health App">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#12877E"/>
+      <stop offset="55%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0C625B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path
+    d="M 256 394
+       C 224 368, 108 276, 108 206
+       C 108 154, 140 120, 184 120
+       C 222 120, 244 140, 256 166
+       C 268 140, 290 120, 328 120
+       C 372 120, 404 154, 404 206
+       C 404 276, 288 368, 256 394 Z"
+    fill="#FFFFFF"
+  />
+  <rect x="238" y="194" width="36" height="112" rx="9" fill="#0F766E"/>
+  <rect x="200" y="232" width="112" height="36" rx="9" fill="#0F766E"/>
+</svg>
