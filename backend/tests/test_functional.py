@@ -1025,7 +1025,7 @@ def test_ambulance_gps_sync_dispatch_lifecycle_and_validation(client: TestClient
     dispatch_id = dispatch["id"]
     assert dispatch["member_id"] == "mem_dad"
     assert dispatch["member_name"] == "Tikaram Upadhyay"
-    assert dispatch["blood_group"] == "A+"
+    assert dispatch["blood_group"] == "B+"
     assert dispatch["ambulance_number"] == "102"
     assert dispatch["status"] == "dispatched"
     assert dispatch["eta_minutes"] == 7
@@ -1173,7 +1173,7 @@ def test_overdue_medications_monitoring_and_resolution(client: TestClient) -> No
     assert dad_met is not None
     assert dad_met["member_name"] == "Tikaram Upadhyay"
     assert dad_met["member_phone"] == "+977-9801000004"
-    assert dad_met["blood_group"] == "A+"
+    assert dad_met["blood_group"] == "B+"
     assert dad_met["med_name"] == "Metformin"
     assert dad_met["dosage"] == "500 mg"
     assert dad_met["slot"] == "morning"
@@ -1262,7 +1262,7 @@ def test_auto_draft_messages_bilingual_and_communication_logs(client: TestClient
     )
     assert d_blood.status_code == 200
     blood_body = d_blood.json()
-    assert "A+" in blood_body["message"]
+    assert "B+" in blood_body["message"]
     assert "O-" in blood_body["message"]
     assert "+977-1-4288485" in blood_body["message"]
     assert "TUTH Maharajgunj" in blood_body["message"]
@@ -1415,7 +1415,7 @@ def test_unified_seed_blood_groups_allergies_and_supply_days(client: TestClient)
     members = {m["id"]: m for m in boot["members"]}
 
     assert members["mem_me"]["name"] == "Asim Upadhyay"
-    assert members["mem_me"]["blood_group"] == "O+"
+    assert members["mem_me"]["blood_group"] == "B+"
     assert members["mem_me"]["allergies"] == ["Penicillin"]
 
     assert members["mem_mom"]["name"] == "Durga Parajuli"
@@ -1423,7 +1423,7 @@ def test_unified_seed_blood_groups_allergies_and_supply_days(client: TestClient)
     assert members["mem_mom"]["allergies"] == ["Sulfa drugs"]
 
     assert members["mem_dad"]["name"] == "Tikaram Upadhyay"
-    assert members["mem_dad"]["blood_group"] == "A+"
+    assert members["mem_dad"]["blood_group"] == "B+"
     assert members["mem_dad"]["allergies"] == []
 
     rxs = {r["id"]: r for r in boot["prescriptions"]}

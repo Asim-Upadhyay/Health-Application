@@ -1270,10 +1270,10 @@
         const today = todayIso();
         return {
           members: [
-            { id: 'mem_me', name: 'Asim Upadhyay', relation: 'Self', blood_group: 'O+', allergies: ['Penicillin'], notes: 'Annual preventive checkup · Kathmandu', phone: '+977-9801000001', emergency_contact_name: 'Sami', emergency_contact_phone: '+977-9801000002', color_idx: 0 },
+            { id: 'mem_me', name: 'Asim Upadhyay', relation: 'Self', blood_group: 'B+', allergies: ['Penicillin'], notes: 'Annual preventive checkup · Kathmandu', phone: '+977-9801000001', emergency_contact_name: 'Sami', emergency_contact_phone: '+977-9801000002', color_idx: 0 },
             { id: 'mem_sami', name: 'Sami', relation: 'Spouse', blood_group: 'A+', allergies: [], notes: 'Daily iron & wellness tracking', phone: '+977-9801000002', emergency_contact_name: 'Asim Upadhyay', emergency_contact_phone: '+977-9801000001', color_idx: 1 },
             { id: 'mem_mom', name: 'Durga Parajuli', relation: 'Mother', blood_group: 'B+', allergies: ['Sulfa drugs'], notes: 'Monitors morning blood pressure daily', phone: '+977-9801000003', emergency_contact_name: 'Asim Upadhyay', emergency_contact_phone: '+977-9801000001', color_idx: 2 },
-            { id: 'mem_dad', name: 'Tikaram Upadhyay', relation: 'Father', blood_group: 'A+', allergies: [], notes: 'Diabetes & cardiology follow-up every 6 months', phone: '+977-9801000004', emergency_contact_name: 'Asim Upadhyay', emergency_contact_phone: '+977-9801000001', color_idx: 3 }
+            { id: 'mem_dad', name: 'Tikaram Upadhyay', relation: 'Father', blood_group: 'B+', allergies: [], notes: 'Diabetes & cardiology follow-up every 6 months', phone: '+977-9801000004', emergency_contact_name: 'Asim Upadhyay', emergency_contact_phone: '+977-9801000001', color_idx: 3 }
           ],
           prescriptions: [
             { id: 'rx_vitd3', member_id: 'mem_me', name: 'Vitamin D3', dosage: '2000 IU', slots: ['morning'], meal_rule: 'After breakfast', doctor: 'HAMS Hospital, Dhumbarahi', notes: 'Daily bone & immunity support', active: true, supply_days: 26, refill_threshold: 7 },
@@ -1334,14 +1334,14 @@
         };
       }
 
-      const APP_VERSION = 'v12';
+      const APP_VERSION = 'v13';
       const state = {
         tab: 'dashboard',
         memberId: 'all',
         medSlot: 'all',
         recCat: 'All',
         recQuery: '',
-        bloodGroup: 'O+',
+        bloodGroup: 'B+',
         theme: 'light',
         lang: 'en',
         backendOnline: false,
@@ -1367,6 +1367,16 @@
           const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
           if (saved && Array.isArray(saved.members) && saved.members.length) {
             state.data = Object.assign(seedData(), saved);
+          }
+          // One-time v13 migration: sync Asim Upadhyay & Tikaram Upadhyay blood groups to B+
+          if (!localStorage.getItem('health_app_v13_blood_migrated')) {
+            state.data.members.forEach((m) => {
+              if (m.id === 'mem_me' || m.name === 'Asim Upadhyay' || m.id === 'mem_dad' || m.name === 'Tikaram Upadhyay') {
+                m.blood_group = 'B+';
+              }
+            });
+            localStorage.setItem('health_app_v13_blood_migrated', '1');
+            saveLocal();
           }
         } catch (_) {}
       }
@@ -1676,7 +1686,8 @@
         const offset = circ - (pct / 100) * circ;
         const vitals = state.data.vitals.filter((v) => state.memberId === 'all' || v.member_id === state.memberId).slice(0, 4);
         const trend = get7DayTrend();
-        const bloodFocus = activeMem ? (activeMem.blood_group || 'O+') : 'O+ · A+ · B+';
+        const allGroups = [...new Set(state.data.members.map((m) => m.blood_group).filter(Boolean))].join(' · ');
+        const bloodFocus = activeMem ? (activeMem.blood_group || 'B+') : (allGroups || 'B+ · A+');
         const amb = state.data.ambulance;
         const ambLabel = amb.status === 'idle' ? (amb.synced ? 'GPS Ready' : 'Tap to Sync') : (amb.status === 'arrived' ? 'Arrived' : `ETA ${amb.eta}m`);
 
