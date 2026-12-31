@@ -703,6 +703,40 @@
       margin-bottom: 12px;
     }
 
+    .pulse-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .pulse-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex; flex-direction: column; justify-content: center; gap: 3px;
+      text-align: left;
+      min-width: 0;
+      transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+    }
+    .pulse-pill:hover { border-color: var(--brand-border); background: var(--surface-2); }
+    .pulse-k { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .pulse-v { font-family: var(--font-display); font-size: 14.5px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    .clean-list { display: flex; flex-direction: column; }
+    .clean-row {
+      display: flex; align-items: center; gap: 10px 12px; flex-wrap: wrap;
+      padding: 13px 2px;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.15s var(--ease);
+    }
+    .clean-row .dose-info { flex: 1 1 165px; min-width: 0; }
+    .clean-row .dose-actions { margin-left: auto; }
+    .clean-row:first-child { padding-top: 2px; }
+    .clean-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .clean-row.taken .dose-check { background: var(--brand); border-color: var(--brand); color: var(--brand-fg); }
+    .clean-row.taken .dose-name > span:first-child { text-decoration: line-through; color: var(--muted); }
+    .clean-row.taken { opacity: 0.72; }
+
     /* Modal Sheet */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 80;
@@ -717,9 +751,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px 22px 0 0;
-      padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
+      padding: 12px 20px calc(22px + env(safe-area-inset-bottom));
       box-shadow: var(--shadow-lg);
       animation: sheetUp 0.22s var(--ease);
+    }
+    .modal-sheet::before {
+      content: "";
+      display: block;
+      width: 36px; height: 4px;
+      border-radius: 99px;
+      background: var(--border-strong);
+      margin: 0 auto 12px;
+    }
+    @media (min-width: 720px) {
+      .modal-sheet::before { display: none; }
     }
     @keyframes sheetUp {
       from { opacity: 0; transform: translateY(18px); }
@@ -1015,7 +1060,7 @@
         <button type="button" class="side-btn" id="sideSyncBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
           <span id="sideSyncLbl">Sync &amp; Backup</span>
-          <span class="side-badge" id="sideSyncVer">v12</span>
+          <span class="side-badge" id="sideSyncVer">v14</span>
         </button>
         <button type="button" class="side-btn" id="sideTourBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
@@ -1047,7 +1092,7 @@
                   <div class="brand-title" style="font-size:15px;">Health App</div>
                   <div class="sync-status-btn" style="pointer-events:none;">
                     <span class="sync-dot"></span>
-                    <span id="mobileSyncLbl">Sync v12</span>
+                    <span id="mobileSyncLbl">Sync v14</span>
                   </div>
                 </div>
               </button>
@@ -1334,7 +1379,7 @@
         };
       }
 
-      const APP_VERSION = 'v13';
+      const APP_VERSION = 'v14';
       const state = {
         tab: 'dashboard',
         memberId: 'all',
@@ -1719,103 +1764,170 @@
             </div>
           </section>
 
-          <!-- 4 EXECUTIVE KPI SUMMARY CARDS (CLEAN, DISTINCT METRICS) -->
-          <section class="kpi-grid">
-            <button type="button" class="kpi-card" data-jump="meds">
-              <div class="kpi-top"><span class="kpi-label">${esc(t('meds'))}</span><span class="pill pill-brand num">${taken}/${total}</span></div>
-              <div class="kpi-val num">${state.data.prescriptions.filter((r) => r.active !== false && (state.memberId === 'all' || r.member_id === state.memberId)).length} Active</div>
-              <div class="kpi-bar"><span style="width:${pct}%"></span></div>
+          <!-- COMPACT 3-PILL QUICK PULSE STRIP (ZERO DUPLICATION) -->
+          <section class="pulse-strip">
+            <button type="button" class="pulse-pill" data-open="${pending.length ? 'caregiver-first' : 'alerts'}">
+              <span class="pulse-k">${state.lang === 'ne' ? 'दवाइ बाँकी' : 'Care Watch'}</span>
+              <span class="pulse-v num" style="color:${pending.length ? 'var(--warn)' : 'var(--success)'};">${pending.length ? `${pending.length} Pending` : 'All Taken'}</span>
             </button>
-            <button type="button" class="kpi-card" data-open="${pending.length ? 'caregiver-first' : 'alerts'}">
-              <div class="kpi-top"><span class="kpi-label">${esc(t('caregiverWatch'))}</span><span class="pill ${pending.length ? 'pill-warn' : 'pill-success'} num">${pending.length}</span></div>
-              <div class="kpi-val num">${pending.length ? `${pending.length} Pending` : 'On Track'}</div>
-              <div class="kpi-meta">${pending.length ? 'Tap to auto-draft reminder' : 'No missed doses'}</div>
+            <button type="button" class="pulse-pill" data-jump="emergency">
+              <span class="pulse-k">Blood Group</span>
+              <span class="pulse-v num" style="color:var(--danger);">${esc(bloodFocus)}</span>
             </button>
-            <button type="button" class="kpi-card" data-jump="emergency">
-              <div class="kpi-top"><span class="kpi-label">Blood &amp; HAMS ER</span><span class="pill pill-danger">24/7</span></div>
-              <div class="kpi-val num" style="color:var(--danger);">${esc(bloodFocus)}</div>
-              <div class="kpi-meta">HAMS 01-4377404</div>
-            </button>
-            <button type="button" class="kpi-card" data-jump="emergency">
-              <div class="kpi-top"><span class="kpi-label">Ambulance 102</span><span class="pill pill-success">${esc(ambLabel)}</span></div>
-              <div class="kpi-val" style="font-size:17px;">${esc(amb.landmark.split(',')[0])}</div>
-              <div class="kpi-meta num">${amb.lat.toFixed(3)}, ${amb.lng.toFixed(3)}</div>
+            <button type="button" class="pulse-pill" data-dial="HAMS Hospital 24/7 ER|${HAMS.er}|Dhumbarahi, Kathmandu">
+              <span class="pulse-k">HAMS 24/7 ER</span>
+              <span class="pulse-v num">${HAMS.er}</span>
             </button>
           </section>
 
-          <!-- MAIN 2-COLUMN WORKSPACE -->
+          <!-- CALM 2-COLUMN WORKSPACE (PRIMARY CARE + HEALTH PULSE) -->
           <div class="dash-grid">
-            <!-- LEFT: TODAY'S MEDICATION SCHEDULE -->
-            <section class="card" id="tourTargetSchedule">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">${esc(t('todaySchedule'))}</h3>
-                  <div class="card-sub">Tap any circle to mark taken · instant family sync</div>
+            <!-- LEFT COLUMN: TODAY'S SCHEDULE + UPCOMING DOCTOR VISITS -->
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <section class="card" id="tourTargetSchedule">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">${esc(t('todaySchedule'))}</h3>
+                    <div class="card-sub">${pending.length ? `${pending.length} pending · tap circle to mark taken` : 'All scheduled doses taken today'}</div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-secondary" data-jump="meds">All Meds</button>
                 </div>
-                <button type="button" class="btn btn-sm btn-secondary" data-jump="meds">Manage</button>
-              </div>
-              <div class="list-stack">
-                ${schedule.length ? schedule.map((item) => {
-                  const low = (item.rx.supply_days ?? 30) <= (item.rx.refill_threshold ?? 7);
-                  return `
-                    <div class="dose-row ${item.taken ? 'taken' : ''}">
-                      <button type="button" class="dose-check" data-toggle-dose="${esc(item.rx.id)}|${esc(item.slot)}" aria-label="Toggle ${esc(item.rx.name)}">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                      </button>
-                      <div class="dose-info">
-                        <div class="dose-name">
-                          <span>${esc(item.rx.name)} ${esc(item.rx.dosage)}</span>
-                          <span class="pill">${esc(state.lang === 'ne' ? item.slotObj.ne : item.slotObj.en)} · ${item.slotObj.time}</span>
-                          ${low ? `<span class="pill pill-warn num">${item.rx.supply_days}d left</span>` : ''}
+                <div class="clean-list">
+                  ${schedule.length ? schedule.map((item) => {
+                    const low = (item.rx.supply_days ?? 30) <= (item.rx.refill_threshold ?? 7);
+                    return `
+                      <div class="clean-row ${item.taken ? 'taken' : ''}">
+                        <button type="button" class="dose-check" data-toggle-dose="${esc(item.rx.id)}|${esc(item.slot)}" aria-label="Toggle ${esc(item.rx.name)}">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                        <div class="dose-info">
+                          <div class="dose-name">
+                            <span>${esc(item.rx.name)} ${esc(item.rx.dosage)}</span>
+                            <span class="pill">${esc(state.lang === 'ne' ? item.slotObj.ne : item.slotObj.en)} · ${item.slotObj.time}</span>
+                            ${low ? `<span class="pill pill-warn num">${item.rx.supply_days}d</span>` : ''}
+                          </div>
+                          <div class="dose-meta">${esc(item.member ? item.member.name : '')}${item.rx.meal_rule ? ` · ${esc(item.rx.meal_rule)}` : ''}</div>
                         </div>
-                        <div class="dose-meta">${esc(item.member ? item.member.name : '')} · ${esc(item.rx.meal_rule || item.rx.doctor || 'Daily schedule')}</div>
+                        <div class="dose-actions">
+                          ${low ? `<button type="button" class="btn btn-sm btn-secondary" style="min-height:34px;padding:0 10px;" data-refill="${esc(item.rx.id)}">+30d</button>` : ''}
+                          ${!item.taken ? `<button type="button" class="btn btn-sm btn-ghost" style="min-height:34px;padding:0 10px;" data-remind="${esc(item.rx.id)}|${esc(item.slot)}">${esc(t('remind'))}</button>` : ''}
+                        </div>
                       </div>
-                      <div class="dose-actions">
-                        ${low ? `<button type="button" class="btn btn-sm btn-secondary" data-refill="${esc(item.rx.id)}">${esc(t('refillBtn'))}</button>` : ''}
-                        ${!item.taken ? `<button type="button" class="btn btn-sm btn-ghost" data-remind="${esc(item.rx.id)}|${esc(item.slot)}">${esc(t('remind'))}</button>` : ''}
-                      </div>
-                    </div>
-                  `;
-                }).join('') : `<div style="text-align:center;padding:24px;color:var(--muted);">No scheduled medicines for this filter.</div>`}
-              </div>
-            </section>
+                    `;
+                  }).join('') : `<div style="text-align:center;padding:24px;color:var(--muted);">No scheduled medicines for this filter.</div>`}
+                </div>
+              </section>
 
-            <!-- RIGHT: CAREGIVER WATCH + 7-DAY TREND -->
+              <section class="card">
+                <div class="card-head">
+                  <div>
+                    <h3 class="card-title">${state.lang === 'ne' ? 'आगामी डाक्टर भेटघाट' : 'Upcoming Doctor Visits'}</h3>
+                    <div class="card-sub">Follow-up reminders &amp; lab prep</div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-secondary" data-open="appt-form">+ Add Visit</button>
+                </div>
+                <div class="list-stack">
+                  ${(() => {
+                    const appts = (state.data.appointments || []).filter((a) => state.memberId === 'all' || a.member_id === state.memberId);
+                    if (!appts.length) return '<div style="text-align:center;padding:18px;color:var(--muted);">No upcoming appointments scheduled.</div>';
+                    return appts.slice(0, 3).map((a) => {
+                      const m = memberById(a.member_id);
+                      return `
+                        <div class="appt-row ${a.done ? 'done' : ''}">
+                          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                            <div>
+                              <div style="font-weight:700;font-size:13.5px;${a.done ? 'text-decoration:line-through;' : ''}">${esc(a.title)}</div>
+                              <div style="font-size:12px;color:var(--muted);">${esc(m ? m.name : '')} · ${esc(a.doctor)} · <span class="num">${esc(a.date)} ${esc(a.time || '')}</span></div>
+                            </div>
+                            <span class="pill ${a.done ? 'pill-success' : 'pill-info'}">${a.done ? 'Done' : 'Upcoming'}</span>
+                          </div>
+                          ${a.notes ? `<div style="font-size:12px;color:var(--ink-2);">Prep: ${esc(a.notes)}</div>` : ''}
+                          <div class="btn-row-2">
+                            <button type="button" class="btn btn-sm btn-secondary" data-toggle-appt="${esc(a.id)}">${a.done ? 'Reopen' : 'Mark Done'}</button>
+                            <button type="button" class="btn btn-sm btn-ghost" data-del-appt="${esc(a.id)}">Remove</button>
+                          </div>
+                        </div>
+                      `;
+                    }).join('');
+                  })()}
+                </div>
+              </section>
+            </div>
+
+            <!-- RIGHT COLUMN: FAMILY VITALS + HYDRATION + 7-DAY TREND -->
             <div style="display:flex;flex-direction:column;gap:16px;">
               <section class="card">
                 <div class="card-head">
                   <div>
-                    <h3 class="card-title">${esc(t('caregiverWatch'))}</h3>
-                    <div class="card-sub">Bilingual EN / नेपाली reminders for pending doses</div>
+                    <h3 class="card-title">${esc(t('vitalsTitle'))}</h3>
+                    <div class="card-sub">Tap any vital card to log a new reading</div>
                   </div>
-                  <span class="pill ${pending.length ? 'pill-warn' : 'pill-success'} num">${pending.length ? `${pending.length} Pending` : 'Clear'}</span>
+                  <button type="button" class="btn btn-sm btn-secondary" data-open="vital-form">+ ${esc(t('logVital'))}</button>
                 </div>
-                ${pending.length ? `
-                  <div class="list-stack">
-                    ${pending.slice(0, 3).map((item, idx) => `
-                      <div class="watch-item">
-                        <div class="watch-head">
-                          <div class="avatar av-${(item.member?.color_idx ?? idx) % 5}" style="width:36px;height:36px;border-radius:10px;font-size:12px;">${esc(initials(item.member?.name || '?'))}</div>
-                          <div style="min-width:0;flex:1;">
-                            <div style="font-weight:700;font-size:13.5px;">${esc(item.member?.name || '')} · ${esc(item.rx.name)}</div>
-                            <div style="font-size:12px;color:var(--muted);">${esc(item.rx.dosage)} · ${esc(state.lang === 'ne' ? item.slotObj.ne : item.slotObj.en)} (${item.slotObj.time})</div>
-                          </div>
+                <div class="vitals-grid">
+                  ${vitals.map((v) => {
+                    const m = memberById(v.member_id);
+                    const cls = v.tone === 'warn' ? 'pill-warn' : v.tone === 'danger' ? 'pill-danger' : 'pill-success';
+                    const stroke = v.tone === 'warn' ? 'var(--warn)' : v.tone === 'danger' ? 'var(--danger)' : 'var(--brand)';
+                    const pts = (Array.isArray(v.history) && v.history.length >= 2) ? v.history : [98, 99, 98, 99];
+                    const minV = Math.min(...pts); const maxV = Math.max(...pts); const span = (maxV - minV) || 1;
+                    const poly = pts.map((val, idx) => `${((idx / (pts.length - 1)) * 100).toFixed(1)},${(24 - ((val - minV) / span) * 18).toFixed(1)}`).join(' ');
+                    return `
+                      <div class="vital-card clickable" data-quick-vital="${esc(v.label)}|${esc(v.unit)}|${esc(v.member_id)}" title="Tap to log new reading">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                          <span style="font-size:11.5px;font-weight:600;color:var(--muted);">${esc(v.label)}</span>
+                          <span class="pill ${cls}" style="font-size:10.5px;">${esc(v.status)}</span>
                         </div>
-                        <div class="btn-row-2">
-                          <button type="button" class="btn btn-sm btn-primary" data-remind="${esc(item.rx.id)}|${esc(item.slot)}">${esc(t('remind'))}</button>
-                          <button type="button" class="btn btn-sm btn-secondary" data-toggle-dose="${esc(item.rx.id)}|${esc(item.slot)}">${esc(t('markTaken'))}</button>
+                        <div class="vital-val num">${esc(v.value)} <span class="vital-unit">${esc(v.unit)}</span></div>
+                        <svg class="sparkline" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+                          <polyline fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
+                        </svg>
+                        <div style="font-size:11.5px;color:var(--muted);">${esc(m ? m.name : '')}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+
+              <section class="card">
+                ${(() => {
+                  const focusId = state.memberId === 'all' ? (state.data.members[0]?.id || 'mem_me') : state.memberId;
+                  const focusMem = memberById(focusId);
+                  const wKey = `${focusId}_${todayIso()}`;
+                  const glasses = (state.data.wellness && state.data.wellness.waterByKey && state.data.wellness.waterByKey[wKey]) || 0;
+                  const lastChk = ((state.data.wellness && state.data.wellness.checkins) || []).find((c) => c.member_id === focusId && c.date === todayIso());
+                  const moods = ['Feeling Great', 'BP Checked', 'Mild Fatigue', 'Headache'];
+                  return `
+                    <div class="card-head" style="margin-bottom:8px;">
+                      <div>
+                        <h3 class="card-title">${state.lang === 'ne' ? 'दैनिक पानी र स्वास्थ्य जाँच' : 'Daily Hydration & Check-In'}</h3>
+                        <div class="card-sub">${esc(focusMem ? focusMem.name : 'Family')} · Goal 8 glasses</div>
+                      </div>
+                      <span class="pill pill-brand num">${glasses} / 8</span>
+                    </div>
+                    <div style="padding:12px 14px;border-radius:12px;background:var(--surface-2);margin-bottom:10px;">
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                        <span style="font-size:12.5px;font-weight:700;">Water Intake</span>
+                        <div style="display:flex;gap:6px;">
+                          <button type="button" class="btn btn-sm btn-secondary" style="min-height:32px;padding:0 12px;" data-water="${esc(focusId)}|-1">−</button>
+                          <button type="button" class="btn btn-sm btn-primary" style="min-height:32px;padding:0 12px;" data-water="${esc(focusId)}|1">+1 Glass</button>
                         </div>
                       </div>
-                    `).join('')}
-                  </div>
-                ` : `<div style="padding:18px;text-align:center;border-radius:12px;background:var(--success-soft);color:var(--success);font-weight:600;">✓ ${esc(t('allOnTrack'))}</div>`}
+                      <div class="hydration-bar">${Array.from({ length: 8 }, (_, idx) => `<span class="${idx < glasses ? 'on' : ''}"></span>`).join('')}</div>
+                      <div style="font-size:11.5px;color:var(--muted);">${lastChk ? `Last check-in: <strong>${esc(lastChk.mood)}</strong> at ${esc(lastChk.at)}` : 'Tap below to log how you feel today'}</div>
+                    </div>
+                    <div class="mood-grid">
+                      ${moods.map((md) => `<button type="button" class="mood-btn ${lastChk && lastChk.mood === md ? 'active' : ''}" data-mood="${esc(focusId)}|${esc(md)}">${esc(md)}</button>`).join('')}
+                    </div>
+                  `;
+                })()}
               </section>
 
               <section class="card">
                 <div class="card-head">
                   <div>
                     <h3 class="card-title">${esc(t('trendTitle'))}</h3>
-                    <div class="card-sub">Daily family adherence consistency</div>
+                    <div class="card-sub">Daily adherence consistency</div>
                   </div>
                   <span class="pill pill-brand num">${pct}% Today</span>
                 </div>
@@ -1830,144 +1942,6 @@
                 </div>
               </section>
             </div>
-          </div>
-
-          <!-- ROW 3: FAMILY VITALS + QUICK EMERGENCY STRIP -->
-          <div class="two-col">
-            <section class="card">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">${esc(t('vitalsTitle'))}</h3>
-                  <div class="card-sub">Blood pressure, SpO₂, and fasting glucose</div>
-                </div>
-                <button type="button" class="btn btn-sm btn-secondary" data-open="vital-form">+ ${esc(t('logVital'))}</button>
-              </div>
-              <div class="vitals-grid">
-                ${vitals.map((v) => {
-                  const m = memberById(v.member_id);
-                  const cls = v.tone === 'warn' ? 'pill-warn' : v.tone === 'danger' ? 'pill-danger' : 'pill-success';
-                  const stroke = v.tone === 'warn' ? 'var(--warn)' : v.tone === 'danger' ? 'var(--danger)' : 'var(--brand)';
-                  const pts = (Array.isArray(v.history) && v.history.length >= 2) ? v.history : [98, 99, 98, 99];
-                  const minV = Math.min(...pts); const maxV = Math.max(...pts); const span = (maxV - minV) || 1;
-                  const poly = pts.map((val, idx) => `${((idx / (pts.length - 1)) * 100).toFixed(1)},${(24 - ((val - minV) / span) * 18).toFixed(1)}`).join(' ');
-                  return `
-                    <div class="vital-card clickable" data-quick-vital="${esc(v.label)}|${esc(v.unit)}|${esc(v.member_id)}" title="Tap to log new reading">
-                      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                        <span style="font-size:11.5px;font-weight:600;color:var(--muted);">${esc(v.label)}</span>
-                        <span class="pill ${cls}" style="font-size:10.5px;">${esc(v.status)}</span>
-                      </div>
-                      <div class="vital-val num">${esc(v.value)} <span class="vital-unit">${esc(v.unit)}</span></div>
-                      <svg class="sparkline" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
-                        <polyline fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
-                      </svg>
-                      <div style="font-size:11.5px;color:var(--muted);">${esc(m ? m.name : '')}</div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </section>
-
-            <section class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-              <div>
-                <div class="card-head" style="margin-bottom:8px;">
-                  <div>
-                    <h3 class="card-title">${esc(t('quickEmergency'))}</h3>
-                    <div class="card-sub">${esc(HAMS.address)}</div>
-                  </div>
-                  <span class="pill pill-danger">24/7 ER</span>
-                </div>
-                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;">
-                  <div class="vital-card">
-                    <span style="font-size:11px;color:var(--muted);font-weight:600;">HAMS 24/7 ER</span>
-                    <div class="num" style="font-weight:800;font-size:15px;">${HAMS.er}</div>
-                    <span style="font-size:11px;color:var(--muted);">Ambulance: 9801904640</span>
-                  </div>
-                  <div class="vital-card">
-                    <span style="font-size:11px;color:var(--muted);font-weight:600;">Nepal National</span>
-                    <div class="num" style="font-weight:800;font-size:15px;">102 Ambulance</div>
-                    <span style="font-size:11px;color:var(--muted);">Blood Bank: 01-4288485</span>
-                  </div>
-                </div>
-              </div>
-              <div class="btn-row-2">
-                <button type="button" class="btn btn-danger" data-dial="HAMS Hospital 24/7 ER|${HAMS.er}|Dhumbarahi, Kathmandu">Call HAMS ER</button>
-                <button type="button" class="btn btn-secondary" data-jump="emergency">Open SOS Hub</button>
-              </div>
-            </section>
-          </div>
-
-          <!-- ROW 4: UPCOMING DOCTOR VISITS + DAILY HYDRATION & WELLNESS CHECK-IN -->
-          <div class="two-col">
-            <section class="card">
-              <div class="card-head">
-                <div>
-                  <h3 class="card-title">${state.lang === 'ne' ? 'आगामी डाक्टर भेटघाट' : 'Upcoming Doctor Visits'}</h3>
-                  <div class="card-sub">Follow-up reminders &amp; lab prep checklists</div>
-                </div>
-                <button type="button" class="btn btn-sm btn-secondary" data-open="appt-form">+ Add Visit</button>
-              </div>
-              <div class="list-stack">
-                ${(() => {
-                  const appts = (state.data.appointments || []).filter((a) => state.memberId === 'all' || a.member_id === state.memberId);
-                  if (!appts.length) return '<div style="text-align:center;padding:20px;color:var(--muted);">No upcoming appointments scheduled.</div>';
-                  return appts.slice(0, 3).map((a) => {
-                    const m = memberById(a.member_id);
-                    return `
-                      <div class="appt-row ${a.done ? 'done' : ''}">
-                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-                          <div>
-                            <div style="font-weight:700;font-size:13.5px;${a.done ? 'text-decoration:line-through;' : ''}">${esc(a.title)}</div>
-                            <div style="font-size:12px;color:var(--muted);">${esc(m ? m.name : '')} · ${esc(a.doctor)} · <span class="num">${esc(a.date)} ${esc(a.time || '')}</span></div>
-                          </div>
-                          <span class="pill ${a.done ? 'pill-success' : 'pill-info'}">${a.done ? 'Done' : 'Upcoming'}</span>
-                        </div>
-                        ${a.notes ? `<div style="font-size:12px;color:var(--ink-2);">Prep: ${esc(a.notes)}</div>` : ''}
-                        <div class="btn-row-2">
-                          <button type="button" class="btn btn-sm btn-secondary" data-toggle-appt="${esc(a.id)}">${a.done ? 'Reopen' : 'Mark Done'}</button>
-                          <button type="button" class="btn btn-sm btn-ghost" data-del-appt="${esc(a.id)}">Remove</button>
-                        </div>
-                      </div>
-                    `;
-                  }).join('');
-                })()}
-              </div>
-            </section>
-
-            <section class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
-              ${(() => {
-                const focusId = state.memberId === 'all' ? (state.data.members[0]?.id || 'mem_me') : state.memberId;
-                const focusMem = memberById(focusId);
-                const wKey = `${focusId}_${todayIso()}`;
-                const glasses = (state.data.wellness && state.data.wellness.waterByKey && state.data.wellness.waterByKey[wKey]) || 0;
-                const lastChk = ((state.data.wellness && state.data.wellness.checkins) || []).find((c) => c.member_id === focusId && c.date === todayIso());
-                const moods = ['Feeling Great', 'BP Checked', 'Mild Fatigue', 'Headache'];
-                return `
-                  <div>
-                    <div class="card-head" style="margin-bottom:8px;">
-                      <div>
-                        <h3 class="card-title">${state.lang === 'ne' ? 'दैनिक पानी र स्वास्थ्य जाँच' : 'Daily Hydration & Check-In'}</h3>
-                        <div class="card-sub">${esc(focusMem ? focusMem.name : 'Family')} · Goal 8 glasses today</div>
-                      </div>
-                      <span class="pill pill-brand num">${glasses} / 8</span>
-                    </div>
-                    <div style="padding:12px 14px;border-radius:12px;background:var(--surface-2);margin-bottom:12px;">
-                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                        <span style="font-size:12.5px;font-weight:700;">Water Intake</span>
-                        <div style="display:flex;gap:6px;">
-                          <button type="button" class="btn btn-sm btn-secondary" style="min-height:32px;padding:0 12px;" data-water="${esc(focusId)}|-1">−</button>
-                          <button type="button" class="btn btn-sm btn-primary" style="min-height:32px;padding:0 12px;" data-water="${esc(focusId)}|1">+1 Glass</button>
-                        </div>
-                      </div>
-                      <div class="hydration-bar">${Array.from({ length: 8 }, (_, idx) => `<span class="${idx < glasses ? 'on' : ''}"></span>`).join('')}</div>
-                      <div style="font-size:11.5px;color:var(--muted);">${lastChk ? `Last check-in: <strong>${esc(lastChk.mood)}</strong> at ${esc(lastChk.at)}` : 'Tap a quick check-in below to log how you feel today'}</div>
-                    </div>
-                    <div class="mood-grid">
-                      ${moods.map((md) => `<button type="button" class="mood-btn ${lastChk && lastChk.mood === md ? 'active' : ''}" data-mood="${esc(focusId)}|${esc(md)}">${esc(md)}</button>`).join('')}
-                    </div>
-                  </div>
-                `;
-              })()}
-            </section>
           </div>
         `;
       }
