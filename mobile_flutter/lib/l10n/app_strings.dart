@@ -588,7 +588,7 @@ class AppStrings {
       isNepali ? 'जस्तै: Rehan Bist' : 'e.g., Rehan Bist';
   String get relationshipLabel => isNepali ? 'सम्बन्ध' : 'Relationship';
   String get relationshipHint =>
-      isNepali ? 'जस्तै: आमा, बुबा, श्रीमान्/श्रीमती' : 'e.g., Self, Mother, Spouse';
+      isNepali ? 'जस्तै: आमा, बुबा, परिवार' : 'e.g., Self, Mother, Father, Family';
   String get bloodGroupLabel => isNepali ? 'रक्त समूह' : 'Blood Group';
   String get allergiesFieldLabel =>
       isNepali ? 'एलर्जी (अल्पविरामले छुट्ट्याउनुहोस्)' : 'Allergies (comma separated)';
