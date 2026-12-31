@@ -47,7 +47,8 @@ def test_health_and_bootstrap_seed(client: TestClient) -> None:
     assert boot_res.status_code == 200
     boot = boot_res.json()
     member_names = {m["name"] for m in boot["members"]}
-    assert member_names == {"Asim Upadhyay", "Sami", "Durga Parajuli", "Tikaram Upadhyay"}
+    assert boot["members"][0]["name"] == "Priyanka"
+    assert member_names == {"Priyanka", "Asim Upadhyay", "Sami", "Durga Parajuli", "Tikaram Upadhyay"}
     assert len(boot["prescriptions"]) >= 3
     assert len(boot["summaries"]) >= 3
     assert len(boot["drafts"]) == 1
@@ -488,7 +489,7 @@ def test_backup_export_and_import_round_trip(client: TestClient) -> None:
     assert export_res.status_code == 200
     snapshot = export_res.json()
     assert snapshot["version"] == 1
-    assert len(snapshot["members"]) == 4
+    assert len(snapshot["members"]) == 5
     assert len(snapshot["vitals"]) >= 4
     assert len(snapshot["files"]) == 1
     assert snapshot["files"][0]["content_b64"] is not None
@@ -496,7 +497,7 @@ def test_backup_export_and_import_round_trip(client: TestClient) -> None:
     # Mutate database heavily
     client.delete("/api/members/mem_dad")
     client.post("/api/members", json={"name": "Temporary Person", "blood_group": "O-"})
-    assert len(client.get("/api/members").json()) == 4
+    assert len(client.get("/api/members").json()) == 5
     assert client.get("/api/members/mem_dad").status_code == 404
     assert client.get("/api/vitals", params={"member_id": "mem_dad"}).json() == []
 
@@ -504,7 +505,7 @@ def test_backup_export_and_import_round_trip(client: TestClient) -> None:
     imp_res = client.post("/api/backup/import", json=snapshot)
     assert imp_res.status_code == 200
     counts = imp_res.json()["counts"]
-    assert counts["members"] == 4
+    assert counts["members"] == 5
     assert counts["dose_logs"] == 1
     assert counts["vitals"] == len(snapshot["vitals"])
     assert counts["files"] == 1

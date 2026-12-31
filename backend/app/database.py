@@ -411,12 +411,31 @@ def _seed_initial_alerts(conn: sqlite3.Connection, now: str) -> None:
 
 def _seed_starter_data(conn: sqlite3.Connection) -> None:
     """Seed starter family data into a brand-new empty database."""
-    now = utc_now_iso()
+    base_dt = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    now = base_dt.isoformat()
+    t0 = (base_dt - dt.timedelta(seconds=4)).isoformat()
+    t1 = (base_dt - dt.timedelta(seconds=3)).isoformat()
+    t2 = (base_dt - dt.timedelta(seconds=2)).isoformat()
+    t3 = (base_dt - dt.timedelta(seconds=1)).isoformat()
+    t4 = now
     today = dt.date.today().isoformat()
     last_month = (dt.date.today() - dt.timedelta(days=28)).isoformat()
     two_months_ago = (dt.date.today() - dt.timedelta(days=62)).isoformat()
 
     members = [
+        (
+            "mem_priyanka",
+            "Priyanka",
+            "Family",
+            "",
+            json.dumps([]),
+            "",
+            4,
+            "",
+            "Asim Upadhyay",
+            "+977-9801000001",
+            t0,
+        ),
         (
             "mem_me",
             "Asim Upadhyay",
@@ -428,7 +447,7 @@ def _seed_starter_data(conn: sqlite3.Connection) -> None:
             "+977-9801000001",
             "Sami",
             "+977-9801000002",
-            now,
+            t1,
         ),
         (
             "mem_sami",
@@ -441,7 +460,7 @@ def _seed_starter_data(conn: sqlite3.Connection) -> None:
             "+977-9801000002",
             "Asim Upadhyay",
             "+977-9801000001",
-            now,
+            t2,
         ),
         (
             "mem_mom",
@@ -454,7 +473,7 @@ def _seed_starter_data(conn: sqlite3.Connection) -> None:
             "+977-9801000003",
             "Asim Upadhyay",
             "+977-9801000001",
-            now,
+            t3,
         ),
         (
             "mem_dad",
@@ -467,7 +486,7 @@ def _seed_starter_data(conn: sqlite3.Connection) -> None:
             "+977-9801000004",
             "Asim Upadhyay",
             "+977-9801000001",
-            now,
+            t4,
         ),
     ]
     conn.executemany(

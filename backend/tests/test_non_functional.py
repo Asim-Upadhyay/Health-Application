@@ -216,7 +216,7 @@ def test_security_sqli_path_traversal_upload_limits_mime_and_headers(
     # Confirm original seeded members are completely intact
     members = nfr_client.get("/api/members").json()
     member_names = {m["name"] for m in members}
-    assert {"Asim Upadhyay", "Sami", "Durga Parajuli", "Tikaram Upadhyay"}.issubset(member_names)
+    assert {"Priyanka", "Asim Upadhyay", "Sami", "Durga Parajuli", "Tikaram Upadhyay"}.issubset(member_names)
 
     # 3. Path traversal attempts against file download endpoint
     traversal_probes = [
@@ -354,8 +354,8 @@ def test_persistence_across_app_restart(
     # Session 2: Brand new FastAPI app instance pointing to the same SQLite DB
     with TestClient(create_app()) as client_2:
         boot = client_2.get("/api/bootstrap").json()
-        # 3 seeded + 1 created = 4 (no duplicate seeding on restart)
-        assert len(boot["members"]) == 5
+        # 5 seeded + 1 created = 6 (no duplicate seeding on restart)
+        assert len(boot["members"]) == 6
 
         persisted_member = client_2.get(f"/api/members/{member_id}").json()
         assert persisted_member["name"] == "Jane Doe"

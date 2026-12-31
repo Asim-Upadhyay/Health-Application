@@ -1449,6 +1449,17 @@ class HealthBootstrapData {
     return HealthBootstrapData(
       members: const <FamilyMember>[
         FamilyMember(
+          id: 'mem_priyanka',
+          name: 'Priyanka',
+          relation: 'Family',
+          bloodGroup: '',
+          allergies: <String>[],
+          notes: '',
+          phone: '',
+          emergencyContactName: 'Asim Upadhyay',
+          emergencyContactPhone: '+977-9801000001',
+        ),
+        FamilyMember(
           id: 'mem_me',
           name: 'Asim Upadhyay',
           relation: 'Self',
