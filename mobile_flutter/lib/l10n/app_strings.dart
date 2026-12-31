@@ -338,7 +338,7 @@ class AppStrings {
           TourStepContent(
             title: 'परिवार सदस्य र होम ड्यासबोर्ड',
             description:
-                'माथिको पट्टीबाट "सबै" वा कुनै एक सदस्य (जस्तै Sami, Durga Parajuli वा Tikaram Upadhyay) छानेर उहाँहरूको स्वास्थ्य सूचक, औषधि र रिपोर्ट हेर्नुहोस्।',
+                'माथिको पट्टीबाट "सबै" वा कुनै एक सदस्य (जस्तै Rehan Bist, Durga Parajuli वा Tikaram Upadhyay) छानेर उहाँहरूको स्वास्थ्य सूचक, औषधि र रिपोर्ट हेर्नुहोस्।',
             tip: 'सुझाव: होम कार्डबाट एक ट्यापमा औषधि, रिपोर्ट वा भाइटल थप्नुहोस्।',
           ),
           TourStepContent(
@@ -370,7 +370,7 @@ class AppStrings {
           TourStepContent(
             title: 'Family Care Hub & Vitals',
             description:
-                'Use the top member strip to view All family records or focus on Asim Upadhyay, Sami, Durga Parajuli, or Tikaram Upadhyay with live vitals and adherence.',
+                'Use the top member strip to view All family records or focus on Asim Upadhyay, Rehan Bist, Durga Parajuli, or Tikaram Upadhyay with live vitals and adherence.',
             tip: 'Tip: Use the Home quick action pills to add meds, upload reports, or log vitals.',
           ),
           TourStepContent(
@@ -585,7 +585,7 @@ class AppStrings {
       isNepali ? 'नयाँ सदस्य थप्नुहोस्' : 'Add Family Member';
   String get memberNameLabel => isNepali ? 'नाम *' : 'Name *';
   String get memberNameHint =>
-      isNepali ? 'जस्तै: Sami' : 'e.g., Sami';
+      isNepali ? 'जस्तै: Rehan Bist' : 'e.g., Rehan Bist';
   String get relationshipLabel => isNepali ? 'सम्बन्ध' : 'Relationship';
   String get relationshipHint =>
       isNepali ? 'जस्तै: आमा, बुबा, श्रीमान्/श्रीमती' : 'e.g., Self, Mother, Spouse';
@@ -694,7 +694,7 @@ class AppStrings {
       ? 'आपतकालीन सम्पर्क नाम'
       : 'Emergency Contact Name';
   String get emergencyContactNameHint =>
-      isNepali ? 'जस्तै: Sami' : 'e.g., Sami';
+      isNepali ? 'जस्तै: Rehan Bist' : 'e.g., Rehan Bist';
   String get emergencyContactPhoneLabel => isNepali
       ? 'आपतकालीन सम्पर्क फोन'
       : 'Emergency Contact Phone';
