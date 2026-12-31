@@ -1506,6 +1506,18 @@ class HealthBootstrapData {
       ],
       prescriptions: <Prescription>[
         Prescription(
+          id: 'rx_priyanka_b12_vitc_iron',
+          memberId: 'mem_priyanka',
+          name: 'Vitamin B12 + Vitamin C + Iron',
+          dosage: '1 tablet',
+          slots: const <String>['Morning'],
+          prescribedBy: '',
+          instructions: 'Take after breakfast',
+          startDate: today,
+          active: true,
+          supplyDays: 30,
+        ),
+        Prescription(
           id: 'rx_1',
           memberId: 'mem_me',
           name: 'Vitamin D3',

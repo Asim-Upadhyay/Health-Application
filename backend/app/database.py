@@ -502,6 +502,20 @@ def _seed_starter_data(conn: sqlite3.Connection) -> None:
 
     prescriptions = [
         (
+            "rx_priyanka_b12_vitc_iron",
+            "mem_priyanka",
+            "Vitamin B12 + Vitamin C + Iron",
+            "1 tablet",
+            json.dumps(["morning"]),
+            "After breakfast",
+            "",
+            "Daily Vitamin B12, Vitamin C & Iron tablets.",
+            1,
+            30,
+            7,
+            t0,
+        ),
+        (
             "rx_vitd3",
             "mem_me",
             "Vitamin D3",

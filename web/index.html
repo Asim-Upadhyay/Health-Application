@@ -1060,7 +1060,7 @@
         <button type="button" class="side-btn" id="sideSyncBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
           <span id="sideSyncLbl">Sync &amp; Backup</span>
-          <span class="side-badge" id="sideSyncVer">v15</span>
+          <span class="side-badge" id="sideSyncVer">v16</span>
         </button>
         <button type="button" class="side-btn" id="sideTourBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
@@ -1092,7 +1092,7 @@
                   <div class="brand-title" style="font-size:15px;">Health App</div>
                   <div class="sync-status-btn" style="pointer-events:none;">
                     <span class="sync-dot"></span>
-                    <span id="mobileSyncLbl">Sync v15</span>
+                    <span id="mobileSyncLbl">Sync v16</span>
                   </div>
                 </div>
               </button>
@@ -1322,6 +1322,7 @@
             { id: 'mem_dad', name: 'Tikaram Upadhyay', relation: 'Father', blood_group: 'B+', allergies: [], notes: 'Diabetes & cardiology follow-up every 6 months', phone: '+977-9801000004', emergency_contact_name: 'Asim Upadhyay', emergency_contact_phone: '+977-9801000001', color_idx: 3 }
           ],
           prescriptions: [
+            { id: 'rx_priyanka_b12_vitc_iron', member_id: 'mem_priyanka', name: 'Vitamin B12 + Vitamin C + Iron', dosage: '1 tablet', slots: ['morning'], meal_rule: 'After breakfast', doctor: '', notes: 'Daily Vitamin B12, Vitamin C & Iron tablets', active: true, supply_days: 30, refill_threshold: 7 },
             { id: 'rx_vitd3', member_id: 'mem_me', name: 'Vitamin D3', dosage: '2000 IU', slots: ['morning'], meal_rule: 'After breakfast', doctor: 'HAMS Hospital, Dhumbarahi', notes: 'Daily bone & immunity support', active: true, supply_days: 26, refill_threshold: 7 },
             { id: 'rx_sami_iron', member_id: 'mem_sami', name: 'Iron + Folate', dosage: '60 mg', slots: ['morning'], meal_rule: 'After breakfast', doctor: 'HAMS Hospital, Dhumbarahi', notes: 'Take with vitamin C', active: true, supply_days: 28, refill_threshold: 7 },
             { id: 'rx_mom_bp', member_id: 'mem_mom', name: 'Amlodipine', dosage: '5 mg', slots: ['morning'], meal_rule: 'With water', doctor: 'HAMS Hospital Cardiology', notes: 'Monitor BP before dose', active: true, supply_days: 4, refill_threshold: 7 },
@@ -1380,7 +1381,7 @@
         };
       }
 
-      const APP_VERSION = 'v15';
+      const APP_VERSION = 'v16';
       const state = {
         tab: 'dashboard',
         memberId: 'all',
@@ -1445,6 +1446,30 @@
               state.data.members.unshift(priyanka);
             }
             localStorage.setItem('health_app_v15_priyanka_migrated', '1');
+            saveLocal();
+          }
+          // One-time v16 migration: add Priyanka's Vitamin B12 + Vitamin C + Iron tablets
+          if (!localStorage.getItem('health_app_v16_priyanka_meds_migrated')) {
+            const priyanka = state.data.members.find((m) => m.id === 'mem_priyanka' || String(m.name || '').trim().toLowerCase() === 'priyanka');
+            const pId = priyanka ? priyanka.id : 'mem_priyanka';
+            const exists = (state.data.prescriptions || []).some((rx) => rx.id === 'rx_priyanka_b12_vitc_iron' || (rx.member_id === pId && /b12/i.test(rx.name || '') && /iron/i.test(rx.name || '')));
+            if (!exists) {
+              state.data.prescriptions = state.data.prescriptions || [];
+              state.data.prescriptions.unshift({
+                id: 'rx_priyanka_b12_vitc_iron',
+                member_id: pId,
+                name: 'Vitamin B12 + Vitamin C + Iron',
+                dosage: '1 tablet',
+                slots: ['morning'],
+                meal_rule: 'After breakfast',
+                doctor: '',
+                notes: 'Daily Vitamin B12, Vitamin C & Iron tablets',
+                active: true,
+                supply_days: 30,
+                refill_threshold: 7
+              });
+            }
+            localStorage.setItem('health_app_v16_priyanka_meds_migrated', '1');
             saveLocal();
           }
         } catch (_) {}
