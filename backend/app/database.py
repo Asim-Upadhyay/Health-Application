@@ -424,14 +424,14 @@ def _seed_starter_data(conn: sqlite3.Connection) -> None:
 
     members = [
         (
-            "mem_priyanka",
-            "Priyanka",
+            "mem_sami_primary",
+            "Sami",
             "Family",
-            "",
+            "A+",
             json.dumps([]),
-            "",
+            "Routine wellness & preventive checkups.",
             4,
-            "",
+            "+977-9801000002",
             "Asim Upadhyay",
             "+977-9801000001",
             t0,
@@ -445,7 +445,7 @@ def _seed_starter_data(conn: sqlite3.Connection) -> None:
             "Annual physical due next autumn. Prefer morning appointments.",
             0,
             "+977-9801000001",
-            "Rehan Bist",
+            "Sami",
             "+977-9801000002",
             t1,
         ),
@@ -501,20 +501,6 @@ def _seed_starter_data(conn: sqlite3.Connection) -> None:
     )
 
     prescriptions = [
-        (
-            "rx_priyanka_b12_vitc_iron",
-            "mem_priyanka",
-            "Vitamin B12 + Vitamin C + Iron",
-            "1 tablet",
-            json.dumps(["morning"]),
-            "After breakfast",
-            "",
-            "Daily Vitamin B12, Vitamin C & Iron tablets.",
-            1,
-            30,
-            7,
-            t0,
-        ),
         (
             "rx_vitd3",
             "mem_me",

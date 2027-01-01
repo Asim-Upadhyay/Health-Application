@@ -216,7 +216,7 @@ def test_security_sqli_path_traversal_upload_limits_mime_and_headers(
     # Confirm original seeded members are completely intact
     members = nfr_client.get("/api/members").json()
     member_names = {m["name"] for m in members}
-    assert {"Priyanka", "Asim Upadhyay", "Rehan Bist", "Durga Parajuli", "Tikaram Upadhyay"}.issubset(member_names)
+    assert {"Sami", "Asim Upadhyay", "Rehan Bist", "Durga Parajuli", "Tikaram Upadhyay"}.issubset(member_names)
 
     # 3. Path traversal attempts against file download endpoint
     traversal_probes = [

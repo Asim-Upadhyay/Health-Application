@@ -1,4 +1,4 @@
-const CACHE_NAME = 'health-app-pwa-v18';
+const CACHE_NAME = 'health-app-pwa-v19';
 const CORE_ASSETS = [
   './',
   './manifest.webmanifest',

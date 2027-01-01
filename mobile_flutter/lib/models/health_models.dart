@@ -1449,13 +1449,13 @@ class HealthBootstrapData {
     return HealthBootstrapData(
       members: const <FamilyMember>[
         FamilyMember(
-          id: 'mem_priyanka',
-          name: 'Priyanka',
+          id: 'mem_sami_primary',
+          name: 'Sami',
           relation: 'Family',
-          bloodGroup: '',
+          bloodGroup: 'A+',
           allergies: <String>[],
-          notes: '',
-          phone: '',
+          notes: 'Daily wellness tracking.',
+          phone: '+977-9801000002',
           emergencyContactName: 'Asim Upadhyay',
           emergencyContactPhone: '+977-9801000001',
         ),
@@ -1467,7 +1467,7 @@ class HealthBootstrapData {
           allergies: <String>['Penicillin'],
           notes: 'Annual wellness check scheduled in spring.',
           phone: '+977-9801000001',
-          emergencyContactName: 'Rehan Bist',
+          emergencyContactName: 'Sami',
           emergencyContactPhone: '+977-9801000002',
         ),
         FamilyMember(
@@ -1505,18 +1505,6 @@ class HealthBootstrapData {
         ),
       ],
       prescriptions: <Prescription>[
-        Prescription(
-          id: 'rx_priyanka_b12_vitc_iron',
-          memberId: 'mem_priyanka',
-          name: 'Vitamin B12 + Vitamin C + Iron',
-          dosage: '1 tablet',
-          slots: const <String>['Morning'],
-          prescribedBy: '',
-          instructions: 'Take after breakfast',
-          startDate: today,
-          active: true,
-          supplyDays: 30,
-        ),
         Prescription(
           id: 'rx_1',
           memberId: 'mem_me',

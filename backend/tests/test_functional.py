@@ -47,8 +47,8 @@ def test_health_and_bootstrap_seed(client: TestClient) -> None:
     assert boot_res.status_code == 200
     boot = boot_res.json()
     member_names = {m["name"] for m in boot["members"]}
-    assert boot["members"][0]["name"] == "Priyanka"
-    assert member_names == {"Priyanka", "Asim Upadhyay", "Rehan Bist", "Durga Parajuli", "Tikaram Upadhyay"}
+    assert boot["members"][0]["name"] == "Sami"
+    assert member_names == {"Sami", "Asim Upadhyay", "Rehan Bist", "Durga Parajuli", "Tikaram Upadhyay"}
     assert len(boot["prescriptions"]) >= 3
     assert len(boot["summaries"]) >= 3
     assert len(boot["drafts"]) == 1
@@ -1349,7 +1349,7 @@ def test_member_nepal_contacts_and_idempotent_legacy_migration(
     with TestClient(create_app()) as c:
         members = {m["id"]: m for m in c.get("/api/members").json()}
         assert members["mem_me"]["phone"] == "+977-9801000001"
-        assert members["mem_me"]["emergency_contact_name"] == "Rehan Bist"
+        assert members["mem_me"]["emergency_contact_name"] == "Sami"
         assert members["mem_me"]["emergency_contact_phone"] == "+977-9801000002"
         assert members["mem_mom"]["phone"] == "+977-9801000003"
         assert members["mem_dad"]["phone"] == "+977-9801000004"
